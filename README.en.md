@@ -21,11 +21,11 @@ support, the GTAO screenshot mode and XeGTAO — into
 Requires: Java 8+, the official `ComplementaryReimagined_r5.10.1 + EuphoriaPatches_1.11.7` pack,
 and the official `Sundial_Lite_v1.2.0.zip`.
 
-1. Put `CR_r5.10.1+EP_1.11.7_Spatch_v1.2.jar` in `shaderpacks/`, next to both packs above.
+1. Put `CR_r5.10.1+EP_1.11.7_Spatch_v1.3.jar` in `shaderpacks/`, next to both packs above.
 2. Run:
 
    ```bash
-   java -jar "CR_r5.10.1+EP_1.11.7_Spatch_v1.2.jar"
+   java -jar "CR_r5.10.1+EP_1.11.7_Spatch_v1.3.jar"
    ```
 
    Before patching it verifies nine source files and the Sundial Lite 1.2.0 checksums; any

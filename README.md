@@ -19,11 +19,11 @@
 
 需要：Java 8+、官方 `ComplementaryReimagined_r5.10.1 + EuphoriaPatches_1.11.7` 包、官方 `Sundial_Lite_v1.2.0.zip`。
 
-1. 把 `CR_r5.10.1+EP_1.11.7_Spatch_v1.2.jar` 放进 `shaderpacks/`，与上面两个包**同目录**。
+1. 把 `CR_r5.10.1+EP_1.11.7_Spatch_v1.3.jar` 放进 `shaderpacks/`，与上面两个包**同目录**。
 2. 运行：
 
    ```bash
-   java -jar "CR_r5.10.1+EP_1.11.7_Spatch_v1.2.jar"
+   java -jar "CR_r5.10.1+EP_1.11.7_Spatch_v1.3.jar"
    ```
 
    注入前会校验源包 9 个目标文件与 Sundial Lite 1.2.0 的校验值，对不上就拒绝。
