@@ -638,9 +638,13 @@ public final class Patcher {
         }
         File src = new File(base + ".txt");
         File dst = new File(output.getAbsolutePath() + ".txt");
-        if (src.isFile() && !dst.exists()) {
-            Files.copy(src.toPath(), dst.toPath());
-            System.out.println("      preset: " + dst.getName());
+        if (src.isFile()) {
+            if (dst.exists()) {
+                System.out.println("      preset: replaced " + dst.getName() + " with the source pack settings");
+            } else {
+                System.out.println("      preset: " + dst.getName());
+            }
+            Files.copy(src.toPath(), dst.toPath(), StandardCopyOption.REPLACE_EXISTING);
         }
     }
 
