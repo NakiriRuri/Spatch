@@ -1,5 +1,9 @@
-// Sundial Lite Depth of Field Settings
-// Algorithm ported from Sundial Lite 1.2.0 (GPL-3.0), see /program/composite3.glsl
+# shaders/lib/shaderSettings/composite3.glsl
+@ 2471 2471 10
+// [Dev9Migration] Depth of Field technique selector.
+// 0 = the original Reimagined/Complementary circle-of-confusion DoF (default, unchanged).
+// 1 = Sundial Lite style physical thin-lens DoF. It only replaces WORLD_BLUR == 2; distance
+//     blur (WORLD_BLUR == 1) always stays on the original path.
 #define DOF_TECHNIQUE 1 //[0 1]
 #define DOF_SAMPLES 20 //[5 8 10 12 14 16 18 20 22 25 30 35 40 45 50 60 70 80 90 100]
 #define DOF_COC_SPREAD_SAMPLES 10 //[2 3 4 5 6 7 8 9 10 12 14 16 18 20 25 30 35 40 45 50]

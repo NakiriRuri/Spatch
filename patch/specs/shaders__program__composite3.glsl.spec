@@ -1,7 +1,14 @@
+# shaders/program/composite3.glsl
+@ 369 369 4
+#if SR_ENABLE
+    #include "/lib/misc/motionVectors.glsl"
+#endif
+
+@ 8344 8344 287
+
 #ifndef N1_SR_FALLBACK
 #define N1_SR_FALLBACK
-// Identity fallbacks for Sundial DOF when the pack has no super-resolution pass;
-// superResolution.glsl defines these itself when SR is active.
+// [Dev9Migration] SR 未安装时 Sundial DOF 需要的恒等替换（SR 安装时由 superResolution.glsl 提供）。
 #ifndef SR_SHOULD_APPLY_SCALE
     #define srRenderScale 1.0
     #define SRExpandCoord(c) (c)
@@ -284,3 +291,25 @@
         #endif
     }
 #endif
+
+@ 8534 8534 4
+    #if SR_ENABLE
+        vec2 srMotionVector = GetMotionVector(gl_FragCoord.xy / vec2(viewWidth, viewHeight), texelCoord);
+    #endif
+
+@ 9747 9793 5
+            #if DOF_TECHNIQUE > 0 && WORLD_BLUR == 2
+                DoWorldBlurSundial(color, z1);
+            #else
+                DoWorldBlur(color, z1, lViewPos);
+            #endif
+@ 10341 10365 5
+    #if SR_ENABLE
+        /* RENDERTARGETS:0,17 */
+    #else
+        /* DRAWBUFFERS:0 */
+    #endif
+@ 10404 10404 3
+    #if SR_ENABLE
+        gl_FragData[1] = vec4(srMotionVector, 0.0, 1.0);
+    #endif

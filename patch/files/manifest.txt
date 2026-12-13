@@ -1,0 +1,4 @@
+shaders/lib/lighting/hqAo.glsl	shaders__lib__lighting__hqAo.glsl
+shaders/lib/misc/motionVectors.glsl	shaders__lib__misc__motionVectors.glsl
+shaders/lib/misc/superResolution.glsl	shaders__lib__misc__superResolution.glsl
+shaders/superresolution.v3.json	shaders__superresolution.v3.json

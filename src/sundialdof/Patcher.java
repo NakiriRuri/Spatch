@@ -30,7 +30,7 @@ import java.util.zip.ZipOutputStream;
  */
 public final class Patcher {
 
-    private static final String VERSION = "1.1";
+    private static final String VERSION = "1.2";
     private static final String PACK_NAME = "ComplementaryReimagined_r5.10.1 + EuphoriaPatches_1.11.7";
     private static final String OUT_NAME = "CR_r5.10.1+EP_1.11.7_Spatch";
     private static final String SUNDIAL_NAME = "Sundial_Lite_v1.2.0.zip";
@@ -46,6 +46,10 @@ public final class Patcher {
     static {
         FINGERPRINT.put("shaders/program/composite3.glsl", "f26d998911eb2e16980711abc677c6cb449522a2");
         FINGERPRINT.put("shaders/lib/shaderSettings/composite3.glsl", "644da2a1b89b48bb623175242d91c30aa2b3c5aa");
+        FINGERPRINT.put("shaders/program/deferred1.glsl", "47c683da02418acccccd54e92d83eef04c2df754");
+        FINGERPRINT.put("shaders/lib/shaderSettings/deferred1.glsl", "d61c0c6f4b7ad7cd7924fcb42181c3eeb2412a9c");
+        FINGERPRINT.put("shaders/lib/pipelineSettings.glsl", "f1a0536894aa40589391144e9d9943a7910af11a");
+        FINGERPRINT.put("shaders/lib/common.glsl", "1ec8f491c34d55e6749bec66e1530828c0322901");
         FINGERPRINT.put("shaders/shaders.properties", "cf35e7e8b3f31e0b6610e916e67cd4d27f5b9017");
         FINGERPRINT.put("shaders/lang/en_US.lang", "a1520ace914ac2e5b720f963c5cb29eb2def0657");
         FINGERPRINT.put("shaders/lang/zh_CN.lang", "fb8d8f3e8670bf3c19651e0661c80f01c72635bb");
@@ -474,137 +478,165 @@ public final class Patcher {
     // ------------------------------------------------------------------ injection
 
     private static void inject(File pack) throws Exception {
-        injectComposite3(new File(pack, "shaders/program/composite3.glsl"));
-        injectSettings(new File(pack, "shaders/lib/shaderSettings/composite3.glsl"));
-        injectProperties(new File(pack, "shaders/shaders.properties"));
-        injectLang(new File(pack, "shaders/lang/en_US.lang"), "en");
-        injectLang(new File(pack, "shaders/lang/zh_CN.lang"), "zh");
-
-        require(new File(pack, "shaders/program/composite3.glsl"), "DoWorldBlurSundial");
-        require(new File(pack, "shaders/lib/shaderSettings/composite3.glsl"), "DOF_TECHNIQUE 1");
-        require(new File(pack, "shaders/shaders.properties"), "screen.DOF_SUNDIAL_SETTINGS");
-        require(new File(pack, "shaders/lang/en_US.lang"), "Sundial Physical");
-        require(new File(pack, "shaders/lang/zh_CN.lang"), "Sundial 物理");
-        System.out.println("      OK  5 files injected");
-    }
-
-    private static void injectComposite3(File file) throws Exception {
-        String sep = lineSeparatorOf(file);
-        String c = lf(read(file));
-        if (c.contains("DoWorldBlurSundial")) {
+        File composite3 = new File(pack, "shaders/program/composite3.glsl");
+        if (read(composite3).contains("DoWorldBlurSundial")) {
             fail("composite3.glsl already contains DoWorldBlurSundial (already patched?)");
         }
-        // There is one //Includes// in the fragment and one in the vertex section;
-        // the DoF kernel belongs before the first one.
-        int includes = c.indexOf("//Includes//");
-        if (includes < 0) {
-            fail("composite3.glsl: cannot find the //Includes// marker");
-        }
-        if (c.indexOf("void DoWorldBlur") < 0 || c.indexOf("void DoWorldBlur") > includes) {
-            fail("composite3.glsl: unexpected layout (DoWorldBlur not before //Includes//)");
-        }
-        c = c.substring(0, includes) + resource("kernel.txt") + "\n\n" + c.substring(includes);
 
-        String[] lines = c.split("\n", -1);
-        int at = -1;
+        applySpecs(pack);
+        copyNewFiles(pack);
+
+        require(composite3, "DoWorldBlurSundial");
+        require(composite3, "motionVectors.glsl");
+        require(composite3, "srMotionVector");
+        require(new File(pack, "shaders/lib/shaderSettings/composite3.glsl"), "DOF_TECHNIQUE 1");
+        require(new File(pack, "shaders/lib/shaderSettings/deferred1.glsl"), "XEGTAO_DEBUG 0");
+        require(new File(pack, "shaders/program/deferred1.glsl"), "HQ_AO_SLOT");
+        require(new File(pack, "shaders/program/deferred1.glsl"), "hqAo.glsl");
+        require(new File(pack, "shaders/lib/pipelineSettings.glsl"), "colortex16Format");
+        require(new File(pack, "shaders/lib/common.glsl"), "superResolution.glsl");
+        require(new File(pack, "shaders/shaders.properties"), "screen.DOF_SUNDIAL_SETTINGS");
+        require(new File(pack, "shaders/shaders.properties"), "screen.XEGTAO_SETTINGS");
+        require(new File(pack, "shaders/lang/en_US.lang"), "Sundial Physical");
+        require(new File(pack, "shaders/lang/en_US.lang"), "XeGTAO");
+        require(new File(pack, "shaders/lang/zh_CN.lang"), "Sundial 物理");
+        require(new File(pack, "shaders/lang/zh_CN.lang"), "XeGTAO");
+        require(new File(pack, "shaders/superresolution.v3.json"), "schema_version");
+        System.out.println("      OK  9 files patched, 4 files added");
+    }
+
+    /**
+     * Specs are tiny line diffs (offset + replacement text) of the official build, applied
+     * back in descending offset order. They never carry the untouched original code, only the
+     * lines this patch adds or rewrites.
+     */
+    private static void applySpecs(File pack) throws Exception {
+        for (String entry : splitLines(resource("specs/manifest.txt"))) {
+            if (entry.isEmpty()) {
+                continue;
+            }
+            String[] parts = entry.split("\t");
+            if (parts.length != 2) {
+                fail("bad specs manifest line: " + entry);
+            }
+            applySpec(pack, parts[0], parts[1], resource("specs/" + parts[1]));
+        }
+    }
+
+    private static void applySpec(File pack, String rel, String specName, String specText) throws Exception {
+        File target = pack;
+        for (String seg : rel.split("/")) {
+            target = new File(target, seg);
+        }
+        if (!target.isFile()) {
+            fail("missing target file: " + rel);
+        }
+        String sep = lineSeparatorOf(target);
+        String content = lf(read(target));
+        List<int[]> ranges = new ArrayList<int[]>();
+        List<String> payloads = new ArrayList<String>();
+        String[] lines = specText.split("\n", -1);
         for (int i = 0; i < lines.length; i++) {
-            if (lines[i].trim().equals("DoWorldBlur(color, z1, lViewPos);")) {
-                if (at >= 0) {
-                    fail("composite3.glsl: DoWorldBlur call found more than once");
+            String line = lines[i];
+            if (!line.startsWith("@ ")) {
+                continue;
+            }
+            String[] f = line.substring(2).trim().split(" ");
+            if (f.length != 3) {
+                fail(specName + ": bad op header: " + line);
+            }
+            int start;
+            int end;
+            int count;
+            try {
+                start = Integer.parseInt(f[0]);
+                end = Integer.parseInt(f[1]);
+                count = Integer.parseInt(f[2]);
+            } catch (NumberFormatException e) {
+                fail(specName + ": bad op numbers: " + line);
+                return;
+            }
+            StringBuilder payload = new StringBuilder();
+            for (int k = 1; k <= count; k++) {
+                if (i + k >= lines.length) {
+                    fail(specName + ": payload truncated");
                 }
-                at = i;
+                if (k > 1) {
+                    payload.append('\n');
+                }
+                payload.append(lines[i + k]);
+            }
+            if (count > 0) {
+                payload.append('\n');
+            }
+            ranges.add(new int[] {start, end});
+            payloads.add(payload.toString());
+            i += count;
+        }
+        if (ranges.isEmpty()) {
+            fail(specName + ": no ops");
+        }
+        Integer[] order = new Integer[ranges.size()];
+        for (int i = 0; i < order.length; i++) {
+            order[i] = i;
+        }
+        Arrays.sort(order, new java.util.Comparator<Integer>() {
+            @Override
+            public int compare(Integer a, Integer b) {
+                return Integer.compare(ranges.get(b)[0], ranges.get(a)[0]);
+            }
+        });
+        StringBuilder out = new StringBuilder(content);
+        int prevStart = content.length() + 1;
+        for (Integer idx : order) {
+            int[] r = ranges.get(idx);
+            if (r[0] < 0 || r[1] > content.length() || r[0] > r[1]) {
+                fail(specName + ": op out of bounds " + r[0] + ".." + r[1]);
+            }
+            if (r[1] > prevStart) {
+                fail(specName + ": overlapping ops near " + r[0]);
+            }
+            out.replace(r[0], r[1], payloads.get(idx));
+            prevStart = r[0];
+        }
+        write(target, toSep(out.toString(), sep));
+        System.out.println("      patched " + rel + " (" + ranges.size() + " op(s), " + specName + ")");
+    }
+
+    private static void copyNewFiles(File pack) throws Exception {
+        for (String entry : splitLines(resource("files/manifest.txt"))) {
+            if (entry.isEmpty()) {
+                continue;
+            }
+            String[] parts = entry.split("\t");
+            if (parts.length != 2) {
+                fail("bad files manifest line: " + entry);
+            }
+            File target = pack;
+            for (String seg : parts[0].split("/")) {
+                target = new File(target, seg);
+            }
+            if (target.exists()) {
+                fail("output already contains " + parts[0] + " (already patched?)");
+            }
+            File parent = target.getParentFile();
+            if (parent != null && !parent.isDirectory() && !parent.mkdirs()) {
+                throw new IOException("cannot create " + parent);
+            }
+            Files.write(target.toPath(), resourceBytes("files/" + parts[1]));
+            System.out.println("      added   " + parts[0]);
+        }
+    }
+
+    private static List<String> splitLines(String text) {
+        List<String> out = new ArrayList<String>();
+        for (String s : text.split("\n", -1)) {
+            if (!s.trim().isEmpty()) {
+                out.add(s);
             }
         }
-        if (at < 0) {
-            fail("composite3.glsl: DoWorldBlur(color, z1, lViewPos); not found");
-        }
-        lines[at] = resource("dispatch.txt");
-        write(file, toSep(join(lines), sep));
+        return out;
     }
-
-    private static void injectSettings(File file) throws Exception {
-        String sep = lineSeparatorOf(file);
-        String c = lf(read(file));
-        if (c.contains("DOF_TECHNIQUE")) {
-            fail("shaderSettings/composite3.glsl already contains DOF_TECHNIQUE (already patched?)");
-        }
-        String marker = "// Euphoria Patches Settings";
-        if (count(c, marker) != 1) {
-            fail("shaderSettings/composite3.glsl: cannot find the settings anchor");
-        }
-        c = c.replace(marker, resource("settings.txt") + "\n\n" + marker);
-        write(file, toSep(c, sep));
-    }
-
-    private static void injectProperties(File file) throws Exception {
-        String sep = lineSeparatorOf(file);
-        List<String> lines = toList(lf(read(file)));
-
-        int dof = indexOfPrefix(lines, "screen.DOF_SETTINGS=");
-        if (dof < 0) {
-            fail("shaders.properties: screen.DOF_SETTINGS not found");
-        }
-        lines.set(dof, resource("props_dof_line.txt"));
-
-        int sliders = -1;
-        for (int i = 0; i < lines.size(); i++) {
-            if (lines.get(i).trim().startsWith("AURORA_UP_R ")) {
-                sliders = i;
-                break;
-            }
-        }
-        if (sliders < 0) {
-            fail("shaders.properties: sliders line (AURORA_UP_R ...) not found");
-        }
-        if (lines.get(sliders).contains("DOF_SAMPLES")) {
-            fail("shaders.properties: sliders already contain DOF_SAMPLES");
-        }
-        lines.set(sliders, lines.get(sliders) + resource("sliders.txt"));
-
-        int shape = indexOfPrefix(lines, "screen.DOF_SHAPE_SETTINGS=");
-        if (shape < 0) {
-            fail("shaders.properties: screen.DOF_SHAPE_SETTINGS not found");
-        }
-        lines.add(shape + 1, resource("props_sub_screen.txt"));
-
-        write(file, toSep(join(lines.toArray(new String[0])), sep));
-    }
-
-    private static void injectLang(File file, String tag) throws Exception {
-        String sep = lineSeparatorOf(file);
-        List<String> lines = toList(lf(read(file)));
-
-        if (indexOfPrefix(lines, "screen.DOF_SUNDIAL_SETTINGS=") >= 0) {
-            fail(file.getName() + " already contains screen.DOF_SUNDIAL_SETTINGS (already patched?)");
-        }
-        int shapeScreen = indexOfPrefix(lines, "screen.DOF_SHAPE_SETTINGS=");
-        if (shapeScreen < 0) {
-            fail(file.getName() + ": screen.DOF_SHAPE_SETTINGS not found");
-        }
-        lines.add(shapeScreen + 1, resource("lang_" + tag + "_screen.txt"));
-
-        int dofShape = indexOfPrefix(lines, "option.DOF_SHAPE=");
-        if (dofShape < 0) {
-            fail(file.getName() + ": option.DOF_SHAPE not found");
-        }
-        lines.add(dofShape, resource("lang_" + tag + "_block.txt") + "\n");
-
-        appendNote(lines, "option.DOF_POLYGON_SAMPLES.comment=", resource("lang_" + tag + "_note_samples.txt"));
-        appendNote(lines, "option.DOF_POLYGON_RINGS.comment=", resource("lang_" + tag + "_note_rings.txt"));
-
-        write(file, toSep(join(lines.toArray(new String[0])), sep));
-    }
-
-    private static void appendNote(List<String> lines, String prefix, String note) {
-        int i = indexOfPrefix(lines, prefix);
-        if (i < 0) {
-            fail("lang: " + prefix + " not found");
-        }
-        if (!lines.get(i).contains("仅对原版算法") && !lines.get(i).contains("Only affects the Legacy algorithm")) {
-            lines.set(i, lines.get(i) + note);
-        }
-    }
-
     // ------------------------------------------------------------------ extras
 
     private static void writeDocs(File pack) throws Exception {
@@ -665,6 +697,23 @@ public final class Patcher {
         }
     }
 
+    private static byte[] resourceBytes(String name) throws IOException {
+        InputStream in = Patcher.class.getResourceAsStream("/patch/" + name);
+        if (in == null) {
+            throw new IOException("missing resource: /patch/" + name);
+        }
+        try {
+            ByteArrayOutputStream out = new ByteArrayOutputStream();
+            byte[] buf = new byte[8192];
+            int n;
+            while ((n = in.read(buf)) > 0) {
+                out.write(buf, 0, n);
+            }
+            return out.toByteArray();
+        } finally {
+            in.close();
+        }
+    }
     private static void resourceToFile(String name, File target) throws IOException {
         InputStream in = Patcher.class.getResourceAsStream("/docs/" + name);
         if (in == null) {

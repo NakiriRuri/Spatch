@@ -1,0 +1,86 @@
+{
+    "schema_version": 3,
+    "profiles": {
+        "*": {
+            "jitter": {
+                "enabled": false
+            },
+            "upscale": {
+                "enabled": true,
+                "internal_format": "rgba16f",
+                "hdr": true,
+                "auto_exposure": false,
+                "motion_jittered": false,
+                "supports_frame_generation_only": true,
+                "disabled_algorithms": [
+                    "dlss",
+                    "fsr1",
+                    "fsr2",
+                    "fsr",
+                    "fsr4_d3d12",
+                    "xess",
+                    "sgsr1",
+                    "sgsr2",
+                    "anime4k"
+                ],
+                "pre_exposure": {
+                    "source": "const",
+                    "type": "float",
+                    "value": 1.0
+                },
+                "trigger": {
+                    "type": "BEFORE",
+                    "pass": "composite4"
+                },
+                "inputs": {
+                    "color": {
+                        "enabled": true,
+                        "src": "autotex0",
+                        "region": [
+                            0,
+                            0,
+                            -1,
+                            -1
+                        ]
+                    },
+                    "depth": {
+                        "enabled": true,
+                        "src": "depthtex",
+                        "region": [
+                            0,
+                            0,
+                            -1,
+                            -1
+                        ]
+                    },
+                    "motion_vectors": {
+                        "enabled": true,
+                        "src": "autotex17",
+                        "region": [
+                            0,
+                            0,
+                            -1,
+                            -1
+                        ]
+                    }
+                },
+                "outputs": {
+                    "upscaled_color": {
+                        "enabled": true,
+                        "target": [
+                            "autotex0"
+                        ],
+                        "region": [
+                            0,
+                            0,
+                            -1,
+                            -1
+                        ]
+                    }
+                }
+            }
+        }
+    }
+}
+
+

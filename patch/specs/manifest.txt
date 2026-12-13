@@ -1,0 +1,9 @@
+shaders/lang/en_US.lang	shaders__lang__en_US.lang.spec
+shaders/lang/zh_CN.lang	shaders__lang__zh_CN.lang.spec
+shaders/lib/common.glsl	shaders__lib__common.glsl.spec
+shaders/lib/pipelineSettings.glsl	shaders__lib__pipelineSettings.glsl.spec
+shaders/lib/shaderSettings/composite3.glsl	shaders__lib__shaderSettings__composite3.glsl.spec
+shaders/lib/shaderSettings/deferred1.glsl	shaders__lib__shaderSettings__deferred1.glsl.spec
+shaders/program/composite3.glsl	shaders__program__composite3.glsl.spec
+shaders/program/deferred1.glsl	shaders__program__deferred1.glsl.spec
+shaders/shaders.properties	shaders__shaders.properties.spec
