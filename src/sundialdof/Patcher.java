@@ -29,7 +29,7 @@ import java.util.zip.ZipInputStream;
  */
 public final class Patcher {
 
-    private static final String VERSION = "1.2";
+    private static final String VERSION = "1.3";
     private static final String PACK_NAME = "ComplementaryReimagined_r5.10.1 + EuphoriaPatches_1.11.7";
     private static final String OUT_NAME = "CR_r5.10.1+EP_1.11.7_Spatch";
     private static final String SUNDIAL_NAME = "Sundial_Lite_v1.2.0.zip";

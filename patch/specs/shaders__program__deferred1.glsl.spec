@@ -26,7 +26,7 @@
         #if (XEGTAO > 0 || XEGTAO_DEBUG > 0) && SSAO_QUALI > 0
             xeWhiteAo = xeBaseSsao; // stock SSAO kept for the white comparison view
         #endif
-@ 16395 16395 59
+@ 16395 16395 61
         // [GTAO] Screenshot mode: only while standing still with the GUI hidden.
         #if HQ_AO
             if (hideGUI == 1 && !isViewMoving() && z0 > 0.56 && z0 < 0.9999) {
@@ -72,10 +72,12 @@
                     }
                     xeAo = clamp(1.0 - xeOcc / float(XEGTAO_DIRS) * XEGTAO_STRENGTH * 1.5, 0.0, 1.0);
                 }
+                float xeAoFinal = pow(clamp01(xeAo), SSAO_I * 0.004);
+                #if XEGTAO_DEBUG == 2
+                    xeDebugAo = xeAoFinal; // white comparison view always gets the real XeGTAO term
+                #endif
                 #if XEGTAO > 0
-                    ssao = pow(clamp01(xeAo), SSAO_I * 0.004);
-                #else
-                    xeDebugAo = pow(clamp01(xeAo), SSAO_I * 0.004); // same transfer as the stock SSAO for the white comparison
+                    ssao = xeAoFinal;
                 #endif
             }
         #endif

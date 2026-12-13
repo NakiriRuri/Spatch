@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.3 — 未发布（测试版）
+
+按用户更新后的 dev3 参考包重新生成注入片段，产物 `CR_r5.10.1+EP_1.11.7_Spatch_v1.3.jar`。
+
+- 同步 dev3 的 XeGTAO 白色调试视图修复：先算 `xeAoFinal = pow(clamp01(xeAo), SSAO_I * 0.004)`，
+  `XEGTAO_DEBUG == 2` 时调试视图取真实 XeGTAO 项，`XEGTAO > 0` 时再写入 `ssao`。
+- 其余注入内容与 v1.2 相同；仅 `patch/specs/shaders__program__deferred1.glsl.spec` 变化。
+- 未打 tag、未发布 Release，等待用户实测确认。
+
 ## v1.2 — 2026-12-13
 
 把 **SR 仅帧生成支持、GTAO 截图模式、XeGTAO** 真正注入补丁（v1.1 的注入只含 Sundial 景深）。
