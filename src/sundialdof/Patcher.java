@@ -22,7 +22,7 @@ import java.util.zip.ZipOutputStream;
 
 /**
  * Sundial Physical DoF patcher for
- * "Complementary Reimagined r5.9.3 + Euphoria Patches 1.10.5".
+ * "Complementary Reimagined r5.10.1 + Euphoria Patches 1.11.7".
  *
  * Same workflow as the GFME patch tool: the jar is placed next to the pack, it locates
  * itself, verifies the inputs, and produces a patched copy. The jar carries only the
@@ -30,9 +30,9 @@ import java.util.zip.ZipOutputStream;
  */
 public final class Patcher {
 
-    private static final String VERSION = "1.0";
-    private static final String PACK_NAME = "ComplementaryReimagined_r5.9.3 + EuphoriaPatches_1.10.5";
-    private static final String OUT_NAME = "C5.9.3_EP1.10.5_DOF";
+    private static final String VERSION = "1.1";
+    private static final String PACK_NAME = "ComplementaryReimagined_r5.10.1 + EuphoriaPatches_1.11.7";
+    private static final String OUT_NAME = "CR_r5.10.1+EP_1.11.7_Spatch";
     private static final String SUNDIAL_NAME = "Sundial_Lite_v1.2.0.zip";
     private static final String SUNDIAL_SHA1 = "8b079dde0a481b554861131e26407da89a2250c6";
     private static final String SUNDIAL_SHA512 =
@@ -44,11 +44,11 @@ public final class Patcher {
     private static final Map<String, String> FINGERPRINT = new LinkedHashMap<String, String>();
 
     static {
-        FINGERPRINT.put("shaders/program/composite3.glsl", "f7c1640182a8669bcb6eeb2d359dfb62f7f7ce3f");
-        FINGERPRINT.put("shaders/lib/shaderSettings/composite3.glsl", "95f1e4373043888e4b0ddfbc8b141e7a81e36075");
-        FINGERPRINT.put("shaders/shaders.properties", "e7405ea55dcd087ee9d55c7a18405bfb6d2102c9");
-        FINGERPRINT.put("shaders/lang/en_US.lang", "a848499bef2a3fb2ca9fbe774ed129fcd28dc3a3");
-        FINGERPRINT.put("shaders/lang/zh_CN.lang", "343e1fd17403601ae63f5b4c9efb64c92e2ef984");
+        FINGERPRINT.put("shaders/program/composite3.glsl", "f26d998911eb2e16980711abc677c6cb449522a2");
+        FINGERPRINT.put("shaders/lib/shaderSettings/composite3.glsl", "644da2a1b89b48bb623175242d91c30aa2b3c5aa");
+        FINGERPRINT.put("shaders/shaders.properties", "cf35e7e8b3f31e0b6610e916e67cd4d27f5b9017");
+        FINGERPRINT.put("shaders/lang/en_US.lang", "a1520ace914ac2e5b720f963c5cb29eb2def0657");
+        FINGERPRINT.put("shaders/lang/zh_CN.lang", "fb8d8f3e8670bf3c19651e0661c80f01c72635bb");
     }
 
     private static File selfDir;
@@ -141,7 +141,7 @@ public final class Patcher {
             if (!new File(shaders, "program/composite3.glsl").isFile()) {
                 fail("Copied pack has no shaders/program/composite3.glsl - wrong pack?");
             }
-            File backup = new File(output, "DOF_BACKUP_pre_sundial_20261022.zip");
+            File backup = new File(output, "DOF_BACKUP_pre_spatch_20261213.zip");
             zipDir(shaders, backup);
             System.out.println("      backup: " + backup.getName());
 
@@ -274,7 +274,7 @@ public final class Patcher {
         if (!force) {
             fail("Source pack fingerprint mismatch.\n"
                     + "      This patcher only supports the untouched\n"
-                    + "      \"Complementary Reimagined r5.9.3 + Euphoria Patches 1.10.5\" build.\n"
+                    + "      \"Complementary Reimagined r5.10.1 + Euphoria Patches 1.11.7\" build.\n"
                     + "      Re-run with --force only if you know what you are doing.");
         }
         System.out.println("      --force: continuing anyway");

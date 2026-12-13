@@ -1,5 +1,23 @@
 # Changelog
 
+## v1.1 — 2026-12-13
+
+支持 Complementary Reimagined r5.10.1 + Euphoria Patches 1.11.7；产物更名为
+`CR_r5.10.1+EP_1.11.7_Spatch`（jar 为 `CR_r5.10.1+EP_1.11.7_Spatch_v1.1.jar`）。
+
+### 算法与兼容性
+
+- 内核同步到 5.10.1 移植版：新增 SR 兼容层（无 SR 时定义恒等 `srRenderScale` /
+  `SRExpandCoord` / `SRClampCoord`，有 SR 时用 `SRClampCoord` 采样深度、`SRExpandCoord`
+  做 DH/Voxy 重投影，`SRShrinkCoord` 仍在 `SR_SHOULD_APPLY_SCALE` 保护内）。
+- Distant Horizons / Voxy 的 LOD 深度与重投影并入同一内核；手部与 <11 cm 按 far 处理。
+- `composite3` 注入点、dispatch、设置项、菜单与语言片段沿用 v1.0 结构，行为不变。
+
+### 补丁机制
+
+- 源包指纹更新为 r5.10.1 + EP1.11.7 的 5 个文件 SHA-1；Sundial Lite 仍校验 1.2.0 官方文件。
+- 输出默认名、预设名、备份名（`DOF_BACKUP_pre_spatch_20261213.zip`）同步更新。
+
 ## v1.0 — 2026-10-22
 
 首个版本：把 Sundial 物理景深注入 Complementary Reimagined r5.9.3 + Euphoria Patches 1.10.5。

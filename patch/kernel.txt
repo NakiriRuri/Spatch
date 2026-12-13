@@ -1,3 +1,14 @@
+#ifndef N1_SR_FALLBACK
+#define N1_SR_FALLBACK
+// Identity fallbacks for Sundial DOF when the pack has no super-resolution pass;
+// superResolution.glsl defines these itself when SR is active.
+#ifndef SR_SHOULD_APPLY_SCALE
+    #define srRenderScale 1.0
+    #define SRExpandCoord(c) (c)
+    #define SRClampCoord(c) (c)
+#endif
+#endif
+
 #if DOF_TECHNIQUE > 0 && WORLD_BLUR == 2
     /*
         =====================================================================
@@ -34,25 +45,45 @@
         return max(near * far / (far - z * (far - near)), 0.3);
     }
 
+    // Signed inverse of DoFSundialWindowZ, used only for the tilt focus plane.
+    // DoFSundialDistFromZ clamps z into [0,1] because it also linearises scene depth;
+    // doing that here would pin a tilted focal plane that has left the scene onto the
+    // far plane (a false sharp band). z > 1 means the focal plane is behind the camera
+    // (Legacy still gets a nonzero CoC there), so keep the negative distance.
+    float DoFSundialFocusDistFromZ(float z) {
+        float denom = far - z * (far - near);
+        if (abs(denom) < 1e-6) return z >= 1.0 ? -1e6 : 1e6;
+        float d = near * far / denom;
+        if (d > 0.0) d = max(d, DOF_FOCAL_LENGTH + 1e-4);
+        return d;
+    }
+
     float DoFSundialLinearDepth(vec2 coord) {
         // Same depth source as the Legacy DoF (depthtex1), plus the LOD
         // fallback the pack needs for Distant Horizons / Voxy. Voxy keeps
         // excludeLodsFromVanillaDepth=true, so LOD terrain is not in
         // depthtex1 at all and has to come from its own depth buffer.
-        vec2 minCoord = 0.5 / vec2(viewWidth, viewHeight);
-        coord = clamp(coord, minCoord, vec2(1.0) - minCoord);
+        coord = SRClampCoord(coord);
         ivec2 dofTexel = ivec2(coord * vec2(viewWidth, viewHeight));
         float z = texelFetch(depthtex1, dofTexel, 0).r;
         if (z < 0.56) return far; // Hand (and anything closer than ~11 cm, same cut as the Legacy DoF)
         #if defined DISTANT_HORIZONS || defined VOXY
             if (z >= 1.0) {
                 #ifdef DISTANT_HORIZONS
-                    float lodZ = texelFetch(dhDepthTex1, dofTexel, 0).r;
-                    vec4 screenPosLod = vec4(coord, lodZ, 1.0);
+                    // z0lod in the pack's own LOD path is dhDepthTex (scene depth);
+                    // dhDepthTex1 is the post-translucent/opaque variant.
+                    float lodZ = texelFetch(dhDepthTex, dofTexel, 0).r;
+                    if (lodZ >= 1.0) lodZ = texelFetch(dhDepthTex1, dofTexel, 0).r;
+                    vec4 screenPosLod = vec4(SRExpandCoord(coord), lodZ, 1.0);
                     vec4 viewPosLod = dhProjectionInverse * (screenPosLod * 2.0 - 1.0);
                 #else
-                    float lodZ = texelFetch(vxDepthTexOpaque, dofTexel, 0).r;
-                    vec4 screenPosLod = vec4(coord, lodZ, 1.0);
+                    // The pack's LOD scene distance uses vxDepthTexTrans. Reading
+                    // vxDepthTexOpaque here made the whole Voxy LOD collapse onto the
+                    // far plane (it can read back as 1.0) and, with a far focus, the
+                    // focal plane covered the entire right-hand LOD.
+                    float lodZ = texelFetch(vxDepthTexTrans, dofTexel, 0).r;
+                    if (lodZ >= 1.0) lodZ = texelFetch(vxDepthTexOpaque, dofTexel, 0).r;
+                    vec4 screenPosLod = vec4(SRExpandCoord(coord), lodZ, 1.0);
                     vec4 viewPosLod = vxProjInv * (screenPosLod * 2.0 - 1.0);
                 #endif
                 viewPosLod /= viewPosLod.w;
@@ -67,7 +98,12 @@
         //   c = aperture * (|d| - focus) / (|d| * (focus - focalLength))
         // "Depth of Field Strength" scales the aperture so the existing
         // strength slider keeps working (64.0 = Sundial's own aperture).
-        float denominator = max(dist, 1e-3) * max(focus - DOF_FOCAL_LENGTH, 1e-4);
+        // Signed focus term: with a strong tilt the focal plane can leave the scene.
+        // A negative focus (plane behind the camera) must keep its sign here instead of
+        // being clamped to 1e-4, otherwise the CoC explodes to +/-MAX everywhere.
+        float focusTerm = focus - DOF_FOCAL_LENGTH;
+        if (focusTerm >= 0.0) focusTerm = max(focusTerm, 1e-4);
+        float denominator = max(dist, 1e-3) * focusTerm;
         float coc = (dist - focus) / denominator;
         coc *= DOF_APERTURE_DIAMETER_SCALE * (WB_DOF_I / 64.0) * fovScale;
         return clamp(coc, -DOF_MAX_BLUR_RADIUS, DOF_MAX_BLUR_RADIUS);
@@ -86,7 +122,7 @@
             #if TILT_SHIFT2 != 0
                 tiltOffset += (coord.x * 2.0 - 1.0) * 0.0007 * float(TILT_SHIFT2);
             #endif
-            return DoFSundialDistFromZ(DoFSundialWindowZ(focus) - tiltOffset);
+            return DoFSundialFocusDistFromZ(DoFSundialWindowZ(focus) - tiltOffset);
         #else
             return focus;
         #endif
@@ -127,14 +163,18 @@
         float centerDist = DoFSundialLinearDepth(texCoord);
         #if WB_DOF_FOCUS == 0
             float minFocus = max(DOF_FOCAL_LENGTH + 0.01, 0.3);
-            float focusDist = max(DoFSundialDistFromZ(centerDepthSmooth), minFocus);
+            float centerDepth = centerDepthSmooth;
+            #if SR_SHOULD_APPLY_SCALE
+                centerDepth = texelFetch(depthtex1, ivec2(SRShrinkCoord(vec2(0.5)) * vec2(viewWidth, viewHeight)), 0).r;
+            #endif
+            float focusDist = max(DoFSundialDistFromZ(centerDepth), minFocus);
         #elif WB_DOF_FOCUS == -1
             float focusDist = max(200.0 * pow2(vsBrightness), 0.3);
         #else
             float focusDist = float(WB_DOF_FOCUS);
         #endif
 
-        float focusEff = DoFSundialFocusTilted(focusDist, texCoord);
+        float focusEff = DoFSundialFocusTilted(focusDist, SRExpandCoord(texCoord));
         float centerCoC = DoFSundialCoC(focusEff, centerDist, fovScale);
 
         vec2 noise = DoFSundialNoise();
@@ -148,9 +188,9 @@
         float stepRadius = noise.y / float(spreadSamples);
         for (int i = 0; i < spreadSamples; i++) {
             float radius = sqrt(stepRadius) * DOF_MAX_BLUR_RADIUS;
-            vec2 sampleCoord = texCoord + DoFSundialDiskOffset(dir, radius * dofRadiusUnit);
+            vec2 sampleCoord = texCoord + DoFSundialDiskOffset(dir, radius * dofRadiusUnit) * srRenderScale;
             float sampleDist = DoFSundialLinearDepth(sampleCoord);
-            float sampleCoC = abs(DoFSundialCoC(DoFSundialFocusTilted(focusDist, sampleCoord), sampleDist, fovScale));
+            float sampleCoC = abs(DoFSundialCoC(DoFSundialFocusTilted(focusDist, SRExpandCoord(sampleCoord)), sampleDist, fovScale));
             if (sampleCoC > radius && sampleDist <= centerDist) maxRadius = max(maxRadius, sampleCoC);
             dir = rotation * dir;
             stepRadius += 1.0 / float(spreadSamples);
@@ -171,32 +211,32 @@
             centerWeight = mix(centerWeight, 1e-5, pow(abs(centerCoC) / max(maxRadius, 1e-5), 4.0));
 
             #ifdef WB_CHROMATIC
-                vec2 midDist = texCoord - 0.5;
+                vec2 midDist = SRExpandCoord(texCoord) - 0.5;
                 vec2 chromaticScale = sign(midDist) * sqrt(abs(midDist)) * vec2(1.0, viewHeight / viewWidth);
                 vec2 aberration = (15.0 / vec2(viewWidth, viewHeight)) * chromaticScale * (abs(centerCoC) / DOF_MAX_BLUR_RADIUS);
             #endif
 
-            vec2 minCoord = 0.5 / vec2(viewWidth, viewHeight);
-            vec2 maxCoord = vec2(1.0) - minCoord;
+            // keep gather samples inside the rendered corner
+
             dir = vec2(cos(noise.x * tau), sin(noise.x * tau));
             float stepGather = noise.y / float(gatherSamples);
             for (int i = 0; i < gatherSamples; i++) {
                 float radius = sqrt(stepGather) * maxRadius;
                 vec2 offset;
                 #if DOF_SHAPE == 0
-                    offset = DoFSundialDiskOffset(dir, radius * dofRadiusUnit);
+                    offset = DoFSundialDiskOffset(dir, radius * dofRadiusUnit) * srRenderScale;
                     #ifdef WB_ANAMORPHIC
                         offset.y *= 1.5;
                     #endif
                 #else
-                    offset = getPolygonOffset(atan(dir.y, dir.x), DOF_SHAPE, radius * dofRadiusUnit);
+                    offset = getPolygonOffset(atan(dir.y, dir.x), DOF_SHAPE, radius * dofRadiusUnit) * srRenderScale;
                     offset.x /= aspectRatio;
                 #endif
 
-                vec2 sampleCoord = clamp(texCoord + offset, minCoord, maxCoord);
+                vec2 sampleCoord = SRClampCoord(texCoord + offset);
                 #ifdef WB_CHROMATIC
-                    vec2 sampleCoordR = clamp(texCoord + offset + aberration, minCoord, maxCoord);
-                    vec2 sampleCoordB = clamp(texCoord + offset - aberration, minCoord, maxCoord);
+                    vec2 sampleCoordR = SRClampCoord(texCoord + offset + aberration * srRenderScale);
+                    vec2 sampleCoordB = SRClampCoord(texCoord + offset - aberration * srRenderScale);
                     vec3 sampleColor = vec3(texture2DLod(colortex0, sampleCoordR, 0.0).r,
                                             texture2DLod(colortex0, sampleCoord,  0.0).g,
                                             texture2DLod(colortex0, sampleCoordB, 0.0).b);
@@ -205,7 +245,7 @@
                 #endif
 
                 float sampleDist = DoFSundialLinearDepth(sampleCoord);
-                float sampleCoC = abs(DoFSundialCoC(DoFSundialFocusTilted(focusDist, sampleCoord), sampleDist, fovScale));
+                float sampleCoC = abs(DoFSundialCoC(DoFSundialFocusTilted(focusDist, SRExpandCoord(sampleCoord)), sampleDist, fovScale));
 
                 if (abs(centerCoC) >= radius && sampleDist >= centerDist) {
                     selfColor += sampleColor;
