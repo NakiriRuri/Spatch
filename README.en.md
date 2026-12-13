@@ -9,12 +9,10 @@ support, the GTAO screenshot mode and XeGTAO — into
 
 ## Injected features
 
-| Feature | Description |
-|---|---|
-| **Sundial DoF algorithm** | Physical thin-lens circle of confusion + CoC spread + scatter-as-gather in a single `composite3` pass; switch between Legacy and Sundial in `DOF Algorithm` (Sundial is the default). |
-| **SR frame-generation-only support** | Ships `superresolution.v3.json` (frame generation only, `before composite4`), the SR scale macros and the motion-vector pass; Sundial DoF clamps and reprojects with the SR scale factor and falls back to identity when SR is off. |
-| **GTAO screenshot mode** | While the camera is still and the GUI is hidden, accumulates a high-quality 16×10-sample AO (`HQ_AO`); off by default, meant for screenshots. |
-| **XeGTAO** | Per-pixel horizon-based ambient occlusion with four quality levels (4×3 / 6×4 / 8×6) and a debug view; off by default. |
+- **Sundial DoF algorithm**
+- **SR frame-generation-only support**
+- **GTAO screenshot mode**
+- **XeGTAO**
 
 ## Usage
 

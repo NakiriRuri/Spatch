@@ -8,12 +8,10 @@
 
 ## 注入功能列表
 
-| 功能 | 说明 |
-|---|---|
-| **Sundial 景深算法** | 物理薄透镜弥散圆 + CoC spread + scatter-as-gather，合并进 `composite3` 单 pass，可用 `景深算法` 在 Legacy 与 Sundial 物理之间切换（默认 Sundial 物理）。 |
-| **SR 仅帧生成模式支持** | 内置 `superresolution.v3.json`（仅帧生成、`before composite4`）、SR 缩放系数宏与运动矢量 pass；ST 景深按 SR 缩放系数取整与重投影，未启用 SR 时自动恒等回退。 |
-| **GTAO 截图模式** | 静止且隐藏 GUI 时用 16×10 地平线采样累积高质量 AO（`HQ_AO`），出图专用，默认关闭。 |
-| **XeGTAO** | 逐像素地平线环境光遮蔽，四档（4×3 / 6×4 / 8×6），带白色调试图，默认关闭。 |
+- **Sundial 景深算法**
+- **SR 仅帧生成模式支持**
+- **GTAO 截图模式**
+- **XeGTAO**
 
 ## 使用方法
 
