@@ -1,0 +1,7 @@
+# Text files: normalize to LF; patch specs contain byte offsets computed on LF text.
+* text=auto
+patch/** text eol=lf
+src/** text eol=lf
+*.md text eol=lf
+*.ps1 text eol=lf
+*.java text eol=lf
