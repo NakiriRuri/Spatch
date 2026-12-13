@@ -29,23 +29,8 @@ and the official `Sundial_Lite_v1.2.0.zip`.
    Before patching it verifies nine source files and the Sundial Lite 1.2.0 checksums; any
    mismatch aborts the patch.
 
-3. In game: Shader Options → Camera → `Depth of Field Settings` set `World Blur` to
-   “Depth of Field” and `DOF Algorithm` to “Sundial 物理” (Sundial Physical). AO options also
-   live on the Camera page: `GTAO Screenshot Mode`, `XeGTAO` and the `XeGTAO Settings` subpage.
-
 Optional arguments: `-s` source pack, `-o` output folder, `--sundial` explicit official zip,
 `--overwrite` replace output, `--force` skip the source check.
-
-## What gets injected
-
-- Nine modified files: `program/composite3.glsl`, `program/deferred1.glsl`,
-  `lib/shaderSettings/composite3.glsl`, `lib/shaderSettings/deferred1.glsl`,
-  `lib/pipelineSettings.glsl`, `lib/common.glsl`, `shaders.properties`, `lang/en_US.lang`,
-  `lang/zh_CN.lang`.
-- Four new files: `lib/lighting/hqAo.glsl`, `lib/misc/motionVectors.glsl`,
-  `lib/misc/superResolution.glsl`, `superresolution.v3.json`.
-- The patch ships only small offset-based fragments — the added/rewritten lines of the patch
-  itself — never the contents of the original pack.
 
 ## License
 

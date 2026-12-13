@@ -24,27 +24,15 @@
    java -jar "CR_r5.10.1+EP_1.11.7_Spatch_v1.3.jar"
    ```
 
-   注入前会校验源包 9 个目标文件与 Sundial Lite 1.2.0 的校验值，对不上就拒绝。
-
-3. 游戏内：光影设置 → 摄像机 → `景深设置` 里选 `视界模糊类型 = 景深`、`景深算法 = Sundial 物理`；
-   AO 相关选项也在摄像机页：`GTAO 截图模式`、`XeGTAO` 与 `XeGTAO 设置` 子页。
+   注入前会校验源包 9 个目标文件与 Sundial Lite 1.2.0 的校验值，对不上会拒绝执行。
 
 可选参数：`-s` 源包路径、`-o` 输出目录、`--sundial` 指定官方 zip、`--overwrite` 覆盖输出、`--force` 跳过源包校验。
-
-## 注入内容
-
-- 修改 9 个文件：`program/composite3.glsl`、`program/deferred1.glsl`、
-  `lib/shaderSettings/composite3.glsl`、`lib/shaderSettings/deferred1.glsl`、
-  `lib/pipelineSettings.glsl`、`lib/common.glsl`、`shaders.properties`、`lang/en_US.lang`、`lang/zh_CN.lang`。
-- 新增 4 个文件：`lib/lighting/hqAo.glsl`、`lib/misc/motionVectors.glsl`、
-  `lib/misc/superResolution.glsl`、`superresolution.v3.json`。
-- 补丁以“偏移 + 替换文本”的小片段分发，只带补丁自身新增/改写的行，不带原版文件内容。
 
 ## 许可说明
 
 - 本仓库分发的**只是补丁**（注入片段与打补丁工具），不包含 Complementary Reimagined / Euphoria Patches 的任何代码或资源。
 - 注入代码中，除来自 Sundial Lite 1.2.0（GPL-3.0）的景深算法外，其余部分全部由 AI 生成，不含其他第三方代码。
-- 补丁生成的光影包属于 Modified Pack，**仅限本人本地使用，不可再分发**；想分享请分享本补丁，让对方用自己的原包生成。
+- 补丁生成的光影包属于 Modified Pack，**仅限本人本地使用，不可再分发**；想分享请分享本补丁，让对方下载必须文件来使用补丁生成。
 - 景深代码遵循 Sundial Lite 的 GPL-3.0；生成的包仍受 Complementary License Agreement 1.8 与 Euphoria Patches License Agreement v1.1 约束。
 - 致谢：[Sundial Lite](https://modrinth.com/shader/sundial-lite)（GeForceLegend）、
   [Complementary Reimagined](https://www.complementary.dev)、[Euphoria Patches](https://euphoriapatches.com)。
