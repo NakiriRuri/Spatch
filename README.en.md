@@ -1,4 +1,4 @@
-# Spatch — Sundial DoF patch
+# Spatch
 
 [中文](README.md) | **English**
 

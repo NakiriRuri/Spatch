@@ -1,4 +1,4 @@
-# Spatch — Sundial 景深补丁
+# Spatch
 
 **中文** | [English](README.en.md)
 
