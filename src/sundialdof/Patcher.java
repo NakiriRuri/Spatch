@@ -633,10 +633,15 @@ public final class Patcher {
 
     private static void copyPreset(File source, File output) throws IOException {
         String base = source.getAbsolutePath();
+        File src;
         if (source.isFile() && base.toLowerCase().endsWith(".zip")) {
-            base = base.substring(0, base.length() - 4);
+            src = new File(base + ".txt");
+            if (!src.isFile()) {
+                src = new File(base.substring(0, base.length() - 4) + ".txt");
+            }
+        } else {
+            src = new File(base + ".txt");
         }
-        File src = new File(base + ".txt");
         File dst = new File(output.getAbsolutePath() + ".txt");
         if (src.isFile()) {
             if (dst.exists()) {
