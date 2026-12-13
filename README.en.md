@@ -6,6 +6,15 @@ Injects the Sundial Lite physical depth of field into
 **Complementary Reimagined r5.10.1 + Euphoria Patches 1.11.7**, producing the pack
 `CR_r5.10.1+EP_1.11.7_Spatch`.
 
+## Injected features
+
+| Feature | Description |
+|---|---|
+| **Sundial DoF algorithm** | Physical thin-lens circle of confusion + CoC spread + scatter-as-gather in a single `composite3` pass; optional alongside the Legacy DoF. |
+| **SR frame-generation-only support** | When the super-resolution pipeline runs frame generation only (no upscaling), DoF clamps and reprojects with the SR scale factor; identity fallback when SR is off. |
+| **GTAO screenshot mode** | Screenshot-oriented preset of the high-quality ambient occlusion. |
+| **XeGTAO** | High-quality ambient occlusion, switchable in the shader options. |
+
 ## Usage
 
 Requires: Java 8+, the official `ComplementaryReimagined_r5.10.1 + EuphoriaPatches_1.11.7` pack,
