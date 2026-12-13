@@ -18,7 +18,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
-import java.util.zip.ZipOutputStream;
 
 /**
  * Sundial Physical DoF patcher for
@@ -145,11 +144,7 @@ public final class Patcher {
             if (!new File(shaders, "program/composite3.glsl").isFile()) {
                 fail("Copied pack has no shaders/program/composite3.glsl - wrong pack?");
             }
-            File backup = new File(output, "DOF_BACKUP_pre_spatch_20261213.zip");
-            zipDir(shaders, backup);
-            System.out.println("      backup: " + backup.getName());
-
-            System.out.println("[5/6] Injecting DoF patch ...");
+            System.out.println("[5/6] Injecting patch ...");
             inject(output);
 
             System.out.println("[6/6] Writing documentation, license and preset ...");
@@ -160,7 +155,6 @@ public final class Patcher {
             System.out.println();
             System.out.println("Done.");
             System.out.println("  patched pack : " + output.getAbsolutePath());
-            System.out.println("  backup       : " + backup.getAbsolutePath());
             System.out.println("  The source pack was not modified. Delete the output folder to revert.");
         } catch (IllegalArgumentException e) {
             System.out.println("ERROR: " + e.getMessage());
@@ -428,33 +422,6 @@ public final class Patcher {
             }
         } finally {
             zis.close();
-        }
-    }
-
-    private static void zipDir(File dir, File out) throws IOException {
-        ZipOutputStream zos = new ZipOutputStream(Files.newOutputStream(out.toPath()));
-        try {
-            // keep the "shaders/" prefix so the archive can be unpacked into the pack root
-            zipWalk(dir.getParentFile(), dir, zos);
-        } finally {
-            zos.close();
-        }
-    }
-
-    private static void zipWalk(File root, File cur, ZipOutputStream zos) throws IOException {
-        File[] files = cur.listFiles();
-        if (files == null) {
-            return;
-        }
-        for (File f : files) {
-            if (f.isDirectory()) {
-                zipWalk(root, f, zos);
-            } else {
-                String rel = root.toPath().relativize(f.toPath()).toString().replace('\\', '/');
-                zos.putNextEntry(new ZipEntry(rel));
-                Files.copy(f.toPath(), zos);
-                zos.closeEntry();
-            }
         }
     }
 

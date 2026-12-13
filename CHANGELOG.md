@@ -18,6 +18,7 @@
 
 ### 补丁机制
 
+- 输出目录只放打好的完整包与文档/许可，不再生成 `DOF_BACKUP_pre_spatch_*.zip` 旧包备份。
 - 改为数据驱动：`patch/specs/*.spec`（偏移片段）+ `patch/files/*`（新文件）+ 两份 manifest，
   由 `.work/genspecs.mjs` 从原包与参考包的行级差异生成；jar 只带补丁自身改写的行。
 - 指纹扩到 9 个目标文件（r5.10.1 + EP1.11.7 原始 SHA-1），Sundial Lite 仍校验 1.2.0 三值。
