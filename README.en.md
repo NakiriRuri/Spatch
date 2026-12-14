@@ -19,11 +19,11 @@ support, the GTAO screenshot mode and XeGTAO — into
 Requires: Java 8+, the official `ComplementaryReimagined_r5.10.1 + EuphoriaPatches_1.11.7` pack,
 and the official `Sundial_Lite_v1.2.0.zip`.
 
-1. Put `CR_r5.10.1+EP_1.11.7_Spatch_v1.3.jar` in `shaderpacks/`, next to both packs above.
+1. Put `CR_r5.10.1+EP_1.11.7_Spatch_v1.3.1.jar` in `shaderpacks/`, next to both packs above.
 2. Run:
 
    ```bash
-   java -jar "CR_r5.10.1+EP_1.11.7_Spatch_v1.3.jar"
+   java -jar "CR_r5.10.1+EP_1.11.7_Spatch_v1.3.1.jar"
    ```
 
    Before patching it verifies nine source files and the Sundial Lite 1.2.0 checksums; any
@@ -31,6 +31,8 @@ and the official `Sundial_Lite_v1.2.0.zip`.
 
 Optional arguments: `-s` source pack, `-o` output folder, `--sundial` explicit official zip,
 `--overwrite` replace output, `--force` skip the source check.
+
+The generated pack contains only original pack files plus patched/added shader files — no docs or licenses are written into it. The same-named Iris settings preset `.txt` is copied from the source pack to the `shaderpacks/` root (outside the pack).
 
 ## License
 

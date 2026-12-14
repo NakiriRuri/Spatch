@@ -17,16 +17,18 @@
 
 需要：Java 8+、官方 `ComplementaryReimagined_r5.10.1 + EuphoriaPatches_1.11.7` 包、官方 `Sundial_Lite_v1.2.0.zip`。
 
-1. 把 `CR_r5.10.1+EP_1.11.7_Spatch_v1.3.jar` 放进 `shaderpacks/`，与上面两个包**同目录**。
+1. 把 `CR_r5.10.1+EP_1.11.7_Spatch_v1.3.1.jar` 放进 `shaderpacks/`，与上面两个包**同目录**。
 2. 运行：
 
    ```bash
-   java -jar "CR_r5.10.1+EP_1.11.7_Spatch_v1.3.jar"
+   java -jar "CR_r5.10.1+EP_1.11.7_Spatch_v1.3.1.jar"
    ```
 
    注入前会校验源包 9 个目标文件与 Sundial Lite 1.2.0 的校验值，对不上会拒绝执行。
 
 可选参数：`-s` 源包路径、`-o` 输出目录、`--sundial` 指定官方 zip、`--overwrite` 覆盖输出、`--force` 跳过源包校验。
+
+生成包内只包含原包文件与着色器改动/新增文件，不写入文档或许可；同名的 Iris 设置预设 `.txt` 从原包设置复制到 `shaderpacks/` 根目录（不进包内）。
 
 ## 许可说明
 
