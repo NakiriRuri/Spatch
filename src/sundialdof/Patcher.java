@@ -474,7 +474,9 @@ public final class Patcher {
         require(new File(pack, "shaders/lib/lighting/xegtao.glsl"), "XeGTAO_Compute");
         require(new File(pack, "shaders/realtime.properties"), "DOF_SAMPLES");
         require(new File(pack, "shaders/realtime.properties"), "XEGTAO_RADIUS");
-        System.out.println("      OK  9 files patched, 7 files added");
+        int patched = splitLines(resource("specs/manifest.txt")).size();
+        int added = splitLines(resource("files/manifest.txt")).size();
+        System.out.println("      OK  " + patched + " files patched, " + added + " files added");
     }
 
     /**
