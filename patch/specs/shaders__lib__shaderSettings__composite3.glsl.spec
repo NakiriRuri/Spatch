@@ -1,6 +1,6 @@
 # shaders/lib/shaderSettings/composite3.glsl
 @ 2471 2471 10
-// [Dev9Migration] Depth of Field technique selector.
+// Depth of Field technique selector.
 // 0 = the original Reimagined/Complementary circle-of-confusion DoF (default, unchanged).
 // 1 = Sundial Lite style physical thin-lens DoF. It only replaces WORLD_BLUR == 2; distance
 //     blur (WORLD_BLUR == 1) always stays on the original path.

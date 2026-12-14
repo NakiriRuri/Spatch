@@ -1,16 +1,16 @@
 # shaders/lang/en_US.lang
-@ 178541 178541 2
-# [Dev9Migration] Non-SR features ported from Comp5.10d6EuphoriaPatches_1.11.0-dev9.
+@ 178541 178541 41
+# Non-SR features ported from Comp5.10d6EuphoriaPatches_1.11.0-dev9.
 screen.DOF_SUNDIAL_SETTINGS=Sundial Physical Settings
-@ 178541 178541 38
+
 option.HQ_AO=GTAO Screenshot Mode
 option.HQ_AO.comment=When the player stands still with the GUI hidden, replaces the regular SSAO with the highest-quality horizon sampling (16 slices x 10 steps, 6 m radius, 192-frame converge). Intended for screenshots; OFF leaves gameplay untouched.
 value.HQ_AO.0=OFF
 value.HQ_AO.1=Screenshot (Max)
-screen.XEGTAO_SETTINGS=XeGTAO Settings
-screen.XEGTAO_SETTINGS.comment=Radius, strength and sample count for XeGTAO real-time ambient occlusion. The master switch stays on the Camera page.
-option.XEGTAO=XeGTAO
-option.XEGTAO.comment=Horizon-based ambient occlusion, mirroring the stock SSAO quality tiers. OFF keeps the original SSAO; higher tiers cost more but clean up edges and thin contacts.
+screen.XEGTAO_SETTINGS=Real-time GTAO Settings
+screen.XEGTAO_SETTINGS.comment=Radius, strength and sample count for real-time ambient occlusion. The master switch stays on the Camera page.
+option.XEGTAO=Real-time GTAO
+option.XEGTAO.comment=XeGTAO-style screen-space horizon-based ambient occlusion, mirroring the stock SSAO quality tiers. OFF keeps the original SSAO; higher tiers cost more but clean up edges and thin contacts.
 value.XEGTAO.0=§aOFF
 value.XEGTAO.1=§cHigh (4x3)
 value.XEGTAO.2=§4Very High (6x4)
@@ -30,14 +30,14 @@ option.DOF_MAX_BLUR_RADIUS=Sundial Physical - Max Blur Radius
 option.DOF_MAX_BLUR_RADIUS.comment=Hard limit of the blur radius, in units of 15 pixels at 1080p. Default is 1.0.
 value.DOF_TECHNIQUE.0=§aLegacy
 value.DOF_TECHNIQUE.1=§cSundial Physical
-option.XEGTAO_RADIUS=XeGTAO Radius
+option.XEGTAO_RADIUS=GTAO Radius
 option.XEGTAO_RADIUS.comment=World-space radius of the AO search, in meters. Larger values pick up occlusion from farther surfaces.
-option.XEGTAO_STRENGTH=XeGTAO Strength
+option.XEGTAO_STRENGTH=GTAO Strength
 option.XEGTAO_STRENGTH.comment=Intensity multiplier applied to the computed AO term.
 option.XEGTAO_DEBUG=GTAO Debug View
-option.XEGTAO_DEBUG.comment=White comparison view: renders a pure white world and shows either the stock SSAO, the XeGTAO term, or no AO. Has no effect on gameplay when off.
+option.XEGTAO_DEBUG.comment=White comparison view: renders a pure white world and shows stock SSAO, real-time GTAO, no AO, or the screenshot GTAO term (stand still with the GUI hidden, e.g. F1). Has no effect on gameplay when off.
 value.XEGTAO_DEBUG.0=§aOFF
 value.XEGTAO_DEBUG.1=§eWhite + original SSAO
-value.XEGTAO_DEBUG.2=§eWhite + XeGTAO
+value.XEGTAO_DEBUG.2=§eWhite + real-time GTAO
 value.XEGTAO_DEBUG.3=§eWhite without AO
-
+value.XEGTAO_DEBUG.4=§eWhite + screenshot GTAO

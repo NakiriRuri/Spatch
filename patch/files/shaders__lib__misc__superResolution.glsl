@@ -102,7 +102,8 @@ vec2 SRClampCoord(vec2 coord) {
     #if SR_SHOULD_APPLY_SCALE
         return clamp(coord, 0.5 / SROriginalViewportSize, srScreenEdge - 0.5 / SROriginalViewportSize);
     #else
-        return coord;
+        vec2 halfTexel = 0.5 / vec2(viewWidth, viewHeight);
+        return clamp(coord, halfTexel, 1.0 - halfTexel);
     #endif
 }
 

@@ -29,7 +29,7 @@ import java.util.zip.ZipInputStream;
  */
 public final class Patcher {
 
-    private static final String VERSION = "1.3";
+    private static final String VERSION = "1.3.1";
     private static final String PACK_NAME = "ComplementaryReimagined_r5.10.1 + EuphoriaPatches_1.11.7";
     private static final String OUT_NAME = "CR_r5.10.1+EP_1.11.7_Spatch";
     private static final String SUNDIAL_NAME = "Sundial_Lite_v1.2.0.zip";
@@ -147,9 +147,7 @@ public final class Patcher {
             System.out.println("[5/6] Injecting patch ...");
             inject(output);
 
-            System.out.println("[6/6] Writing documentation, license and preset ...");
-            writeDocs(output);
-            writeSundialLicense(sundial, output);
+            System.out.println("[6/6] Copying preset ...");
             copyPreset(source, output);
 
             System.out.println();
@@ -456,20 +454,27 @@ public final class Patcher {
         require(composite3, "DoWorldBlurSundial");
         require(composite3, "motionVectors.glsl");
         require(composite3, "srMotionVector");
+        require(composite3, "sundialDof.glsl");
         require(new File(pack, "shaders/lib/shaderSettings/composite3.glsl"), "DOF_TECHNIQUE 1");
         require(new File(pack, "shaders/lib/shaderSettings/deferred1.glsl"), "XEGTAO_DEBUG 0");
         require(new File(pack, "shaders/program/deferred1.glsl"), "HQ_AO_SLOT");
         require(new File(pack, "shaders/program/deferred1.glsl"), "hqAo.glsl");
+        require(new File(pack, "shaders/program/deferred1.glsl"), "xegtao.glsl");
         require(new File(pack, "shaders/lib/pipelineSettings.glsl"), "colortex16Format");
         require(new File(pack, "shaders/lib/common.glsl"), "superResolution.glsl");
         require(new File(pack, "shaders/shaders.properties"), "screen.DOF_SUNDIAL_SETTINGS");
         require(new File(pack, "shaders/shaders.properties"), "screen.XEGTAO_SETTINGS");
+        require(new File(pack, "shaders/shaders.properties"), "DOF_TECHNIQUE");
         require(new File(pack, "shaders/lang/en_US.lang"), "Sundial Physical");
         require(new File(pack, "shaders/lang/en_US.lang"), "XeGTAO");
         require(new File(pack, "shaders/lang/zh_CN.lang"), "Sundial 物理");
         require(new File(pack, "shaders/lang/zh_CN.lang"), "XeGTAO");
         require(new File(pack, "shaders/superresolution.v3.json"), "schema_version");
-        System.out.println("      OK  9 files patched, 4 files added");
+        require(new File(pack, "shaders/lib/misc/sundialDof.glsl"), "DoWorldBlurSundial");
+        require(new File(pack, "shaders/lib/lighting/xegtao.glsl"), "XeGTAO_Compute");
+        require(new File(pack, "shaders/realtime.properties"), "DOF_SAMPLES");
+        require(new File(pack, "shaders/realtime.properties"), "XEGTAO_RADIUS");
+        System.out.println("      OK  9 files patched, 7 files added");
     }
 
     /**
@@ -606,31 +611,6 @@ public final class Patcher {
     }
     // ------------------------------------------------------------------ extras
 
-    private static void writeDocs(File pack) throws Exception {
-        resourceToFile("SUNDIAL_DOF_DESIGN.md", new File(pack, "SUNDIAL_DOF_DESIGN.md"));
-        resourceToFile("SUNDIAL_DOF_HANDOVER.md", new File(pack, "SUNDIAL_DOF_HANDOVER.md"));
-        resourceToFile("PATCH_README.md", new File(pack, "PATCH_README.md"));
-    }
-
-    private static void writeSundialLicense(File sundial, File pack) throws Exception {
-        File dir = new File(pack, "LICENSES");
-        dir.mkdirs();
-        ZipInputStream zis = new ZipInputStream(Files.newInputStream(sundial.toPath()));
-        try {
-            ZipEntry e;
-            while ((e = zis.getNextEntry()) != null) {
-                if (!e.isDirectory() && e.getName().equals("LICENSE")) {
-                    Files.copy(zis, new File(dir, "Sundial-Lite-1.2.0-GPL-3.0.txt").toPath(),
-                            StandardCopyOption.REPLACE_EXISTING);
-                    return;
-                }
-            }
-        } finally {
-            zis.close();
-        }
-        System.out.println("      note: LICENSE not found inside the Sundial zip");
-    }
-
     private static void copyPreset(File source, File output) throws IOException {
         String base = source.getAbsolutePath();
         File src;
@@ -690,18 +670,6 @@ public final class Patcher {
             in.close();
         }
     }
-    private static void resourceToFile(String name, File target) throws IOException {
-        InputStream in = Patcher.class.getResourceAsStream("/docs/" + name);
-        if (in == null) {
-            throw new IOException("missing resource: /docs/" + name);
-        }
-        try {
-            Files.copy(in, target.toPath(), StandardCopyOption.REPLACE_EXISTING);
-        } finally {
-            in.close();
-        }
-    }
-
     private static String read(File f) throws IOException {
         return new String(Files.readAllBytes(f.toPath()), StandardCharsets.UTF_8);
     }

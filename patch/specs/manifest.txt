@@ -6,4 +6,5 @@ shaders/lib/shaderSettings/composite3.glsl	shaders__lib__shaderSettings__composi
 shaders/lib/shaderSettings/deferred1.glsl	shaders__lib__shaderSettings__deferred1.glsl.spec
 shaders/program/composite3.glsl	shaders__program__composite3.glsl.spec
 shaders/program/deferred1.glsl	shaders__program__deferred1.glsl.spec
+shaders/realtime.properties	shaders__realtime.properties.spec
 shaders/shaders.properties	shaders__shaders.properties.spec
