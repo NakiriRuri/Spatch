@@ -42,8 +42,12 @@ The generated pack contains only original pack files plus patched/added shader f
 
 ## License
 
-- This repository distributes **only the patch** (injection fragments and the patcher tool). It contains no Complementary Reimagined / Euphoria Patches code or assets.
-- The DoF algorithm and its UI plumbing derive from Sundial Lite 1.2.0 (GPL-3.0). The SR frame-generation-only support, GTAO screenshot mode, XeGTAO and the original pipeline plumbing are AI-written. The WSR-related merged code comes from the `wsr-fixes` source noted above and later local fixes, not from Spatch's original AI injections; refer to the source repository/pack licensing and attribution requirements when reusing or distributing.
-- The generated pack is a Modified Pack and is **for your own local use only — do not redistribute it**. To share, share this patch and let others generate it from their own pack.
-- The DoF code follows Sundial Lite's GPL-3.0; the generated pack remains bound by the Complementary License Agreement 1.8 and the Euphoria Patches License Agreement v1.1.
-- Credits: [Sundial Lite](https://modrinth.com/shader/sundial-lite) (GeForceLegend), [Complementary Reimagined](https://www.complementary.dev), [Euphoria Patches](https://euphoriapatches.com), and the `wsr-fixes` branch of [Eclipse-Sol/ComplementaryReimagined](https://github.com/Eclipse-Sol/ComplementaryReimagined).
+- This repository distributes **only the patch** (injection fragments and the patcher tool); it contains no Complementary Reimagined / Euphoria Patches code or assets.
+- The DoF algorithm and its UI plumbing derive from Sundial Lite 1.2.0 (GPL-3.0); the WSR-related merged code comes from `wsr-fixes` and later local fixes; the remaining injections (SR frame-generation-only support, GTAO screenshot mode, XeGTAO and pipeline plumbing) are original AI-written rewrites.
+- The generated pack is a Modified Pack, **for local use only — do not redistribute it**. To share, share this patch. The DoF code is distributed under GPL-3.0; the generated pack remains bound by the Complementary License Agreement 1.8 and the Euphoria Patches License Agreement v1.1.
+
+## Acknowledgements
+
+- Shaders and code sources: [Sundial Lite](https://modrinth.com/shader/sundial-lite) (GeForceLegend), [Complementary Reimagined](https://www.complementary.dev), [Euphoria Patches](https://euphoriapatches.com), and the `wsr-fixes` branch of [Eclipse-Sol/ComplementaryReimagined](https://github.com/Eclipse-Sol/ComplementaryReimagined).
+- Automated test instance: [Vibris](https://github.com/Luna5ama/Vibris) (mod and MCP tooling), [Iris](https://github.com/Luna5ama/Iris) (vibris.2 build), Sodium, Fabric Loader and Fabric API, and Dragonwell JDK 25; plus Distant Horizons, IrisAdditions and Voxy for covering additional rendering paths in testing.
+- Model: DeepSeek Harness's `deepseek-flash` model (code analysis, fixes, testing, and documentation/release work across the sessions).
