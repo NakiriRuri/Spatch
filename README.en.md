@@ -38,13 +38,12 @@ The default output folder carries a version suffix (`CR_r5.10.1+EP_1.11.7_Spatch
 
 ## License
 
-- This repository distributes **only the patch** (injection fragments and the patcher tool). It
-  contains no Complementary Reimagined / Euphoria Patches code or assets.
-- The GTAO screenshot mode, XeGTAO and the SR pipeline sharing/plumbing are AI-written; the DoF
-  algorithm and its UI plumbing derive from Sundial Lite 1.2.0 (GPL-3.0).
-- The generated pack is a Modified Pack and is **for your own local use only — do not
-  redistribute it**. To share, share this patch and let others generate it from their own pack.
-- The DoF code follows Sundial Lite's GPL-3.0; the generated pack remains bound by the
-  Complementary License Agreement 1.8 and the Euphoria Patches License Agreement v1.1.
-- Credits: [Sundial Lite](https://modrinth.com/shader/sundial-lite) (GeForceLegend),
-  [Complementary Reimagined](https://www.complementary.dev), [Euphoria Patches](https://euphoriapatches.com).
+- This repository distributes **only the patch** (injection fragments and the patcher tool); it contains no Complementary Reimagined / Euphoria Patches code or assets.
+- The DoF algorithm and its UI plumbing derive from Sundial Lite 1.2.0 (GPL-3.0); SR frame-generation-only support, the GTAO screenshot mode, XeGTAO and pipeline plumbing are original AI-written rewrites with no other third-party code.
+- The generated pack is a Modified Pack, **for local use only — do not redistribute it**. To share, share this patch. The DoF code is distributed under GPL-3.0; the generated pack remains bound by the Complementary License Agreement 1.8 and the Euphoria Patches License Agreement v1.1.
+
+## Acknowledgements
+
+- Shaders and code sources: [Sundial Lite](https://modrinth.com/shader/sundial-lite) (GeForceLegend), [Complementary Reimagined](https://www.complementary.dev), [Euphoria Patches](https://euphoriapatches.com).
+- Automated test instance: [Vibris](https://github.com/Luna5ama/Vibris) (mod and MCP tooling), [Iris](https://github.com/Luna5ama/Iris) (vibris.2 build), Sodium, Fabric Loader and Fabric API, and Dragonwell JDK 25; plus Distant Horizons, IrisAdditions and Voxy for covering additional rendering paths in testing.
+- Model: DeepSeek Harness's `deepseek-flash` model (code analysis, fixes, testing, and documentation/release work across the sessions).
