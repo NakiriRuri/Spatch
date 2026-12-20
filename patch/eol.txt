@@ -1,0 +1,6 @@
+shaders/lang/ja_JP.lang	lf
+shaders/lang/ru_RU.lang	lf
+shaders/lang/uk_UA.lang	lf
+shaders/lang/zh_CN.lang	lf
+shaders/lang/zh_HK.lang	lf
+shaders/lib/shaderSettings/deferred1.glsl	crlf

@@ -1,7 +1,7 @@
 # shaders/lang/zh_CN.lang
 @ 55125 55125 1
 screen.EP_VERSION=Euphoria Patches §d1.11.7
-@ 118423 118423 39
+@ 118423 118423 80
 option.DOF_TECHNIQUE=§e景深算法§r
 option.DOF_TECHNIQUE.comment=选择景深所使用的算法。原版: Complementary/Euphoria Patches 原本的模糊。Sundial 物理: 基于物理薄透镜的弥散圆, 附带弥散圆扩散与散射式聚集采样（移植自 Sundial Lite 1.2.0, GPL-3.0）。§c[-]§r 仅影响“视界模糊”中的“景深”。
 option.DOF_SAMPLES=Sundial 物理 - 采样数
@@ -41,3 +41,44 @@ value.XEGTAO_DEBUG.1=§e纯白 + 原版 SSAO
 value.XEGTAO_DEBUG.2=§e纯白 + 实时 GTAO
 value.XEGTAO_DEBUG.3=§e纯白 + 无 AO
 value.XEGTAO_DEBUG.4=§e纯白 + 截图 GTAO
+
+# WSR 新选项（中文补全）
+screen.WSR_SETTINGS=世界空间反射
+screen.WSR_SETTINGS.comment=世界空间反射的相关设置。需要开启高级颜色追踪。
+option.WORLD_SPACE_PLAYER_EQUIPMENT=世界空间玩家装备
+option.WORLD_SPACE_PLAYER_EQUIPMENT.comment=在世界空间反射中显示盔甲与手持物品。
+value.WORLD_SPACE_PLAYER_EQUIPMENT.-1=关
+value.WORLD_SPACE_PLAYER_EQUIPMENT.1=开
+option.WORLD_SPACE_SHAPES=WSR 非完整方块
+option.WORLD_SPACE_SHAPES.comment=反射受支持的非完整方块。
+value.WORLD_SPACE_SHAPES.-1=关
+value.WORLD_SPACE_SHAPES.1=开
+option.WSR_VOLUME_HEIGHT=WSR 高度
+option.WSR_VOLUME_HEIGHT.comment=世界空间反射在垂直方向上可见的距离。
+value.WSR_VOLUME_HEIGHT.64=64 格
+value.WSR_VOLUME_HEIGHT.128=128 格
+value.WSR_VOLUME_HEIGHT.256=256 格
+option.WSR_REBUILD_PERCENT=WSR 每帧重建量
+option.WSR_REBUILD_PERCENT.comment=完整刷新一次 WSR 方块数据所需的时间。
+value.WSR_REBUILD_PERCENT.5.0=5%（20 帧）
+value.WSR_REBUILD_PERCENT.10.0=10%（10 帧）
+value.WSR_REBUILD_PERCENT.12.5=12.5%（8 帧）
+value.WSR_REBUILD_PERCENT.25.0=25%（4 帧）
+value.WSR_REBUILD_PERCENT.50.0=50%（2 帧）
+value.WSR_REBUILD_PERCENT.100.0=100%（每帧）
+option.WORLD_SPACE_LIGHTING_ATLAS=WSR 光照图集
+option.WORLD_SPACE_LIGHTING_ATLAS.comment=在 WSR 重建之间复用方块表面的漫反射光照。
+value.WORLD_SPACE_LIGHTING_ATLAS.-1=关
+value.WORLD_SPACE_LIGHTING_ATLAS.1=开
+option.WSR_LIGHTING_RES=WSR 光照图块分辨率
+option.WSR_LIGHTING_RES.comment=每个方块面的光照采样数。
+value.WSR_LIGHTING_RES.8=8x8
+value.WSR_LIGHTING_RES.16=16x16
+option.WORLD_SPACE_SMOOTH_LIGHTING=WSR 平滑光照
+option.WORLD_SPACE_SMOOTH_LIGHTING.comment=平滑 WSR 方块面的光照与环境光遮蔽。
+value.WORLD_SPACE_SMOOTH_LIGHTING.-1=关
+value.WORLD_SPACE_SMOOTH_LIGHTING.1=开
+option.WORLD_SPACE_SKY_OBJECTS=世界空间太阳与月亮
+option.WORLD_SPACE_SKY_OBJECTS.comment=在世界空间反射中显示太阳和月亮。
+value.WORLD_SPACE_SKY_OBJECTS.-1=关
+value.WORLD_SPACE_SKY_OBJECTS.1=开

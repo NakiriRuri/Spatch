@@ -4,7 +4,7 @@
 // 0 = the original Reimagined/Complementary circle-of-confusion DoF (default, unchanged).
 // 1 = Sundial Lite style physical thin-lens DoF. It only replaces WORLD_BLUR == 2; distance
 //     blur (WORLD_BLUR == 1) always stays on the original path.
-#define DOF_TECHNIQUE 1 //[0 1]
+#define DOF_TECHNIQUE 0 //[0 1]
 #define DOF_SAMPLES 20 //[5 8 10 12 14 16 18 20 22 25 30 35 40 45 50 60 70 80 90 100]
 #define DOF_COC_SPREAD_SAMPLES 10 //[2 3 4 5 6 7 8 9 10 12 14 16 18 20 25 30 35 40 45 50]
 #define DOF_APERTURE_DIAMETER_SCALE 0.26 //[0.01 0.02 0.03 0.04 0.06 0.08 0.1 0.12 0.14 0.16 0.18 0.2 0.22 0.24 0.26 0.28 0.3 0.35 0.4 0.45 0.5 0.6 0.7 0.8 0.9 1.0 1.1 1.2 1.3 1.4 1.5 1.7 2.0 2.5 3.0 4.0 5.0 6.0 8.0 10.0 15.0 20.0 30.0 40.0 50.0 75.0 100.0]

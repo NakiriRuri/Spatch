@@ -1,5 +1,20 @@
 # shaders/lang/en_US.lang
-@ 178541 178541 41
+@ 14136 14136 3
+screen.WSR_SETTINGS=World-Space Reflections
+screen.WSR_SETTINGS.comment=Settings for world-space reflections. Requires Advanced Color Tracing.
+
+@ 24132 24132 10
+option.WORLD_SPACE_PLAYER_EQUIPMENT=WS Player Equipment
+option.WORLD_SPACE_PLAYER_EQUIPMENT.comment=Displays armor and items in WSR.
+value.WORLD_SPACE_PLAYER_EQUIPMENT.-1=OFF
+value.WORLD_SPACE_PLAYER_EQUIPMENT.1=ON
+
+option.WORLD_SPACE_SKY_OBJECTS=WS Sun and Moon
+option.WORLD_SPACE_SKY_OBJECTS.comment=Shows the sun and moon in WSR.
+value.WORLD_SPACE_SKY_OBJECTS.-1=OFF
+value.WORLD_SPACE_SKY_OBJECTS.1=ON
+
+@ 178541 178541 74
 # Non-SR features ported from Comp5.10d6EuphoriaPatches_1.11.0-dev9.
 screen.DOF_SUNDIAL_SETTINGS=Sundial Physical Settings
 
@@ -41,3 +56,36 @@ value.XEGTAO_DEBUG.1=§eWhite + original SSAO
 value.XEGTAO_DEBUG.2=§eWhite + real-time GTAO
 value.XEGTAO_DEBUG.3=§eWhite without AO
 value.XEGTAO_DEBUG.4=§eWhite + screenshot GTAO
+
+option.WORLD_SPACE_SHAPES=WSR Non-Full Blocks
+option.WORLD_SPACE_SHAPES.comment=Reflects supported non-full blocks.
+value.WORLD_SPACE_SHAPES.-1=OFF
+value.WORLD_SPACE_SHAPES.1=ON
+option.WSR_VOLUME_HEIGHT=WSR Height
+option.WSR_VOLUME_HEIGHT.comment=The distance vertically you can see world-space reflections.
+value.WSR_VOLUME_HEIGHT.64=64 Blocks
+value.WSR_VOLUME_HEIGHT.128=128 Blocks
+value.WSR_VOLUME_HEIGHT.256=256 Blocks
+
+option.WSR_REBUILD_PERCENT=WSR Rebuild per Frame
+option.WSR_REBUILD_PERCENT.comment=Amount of time for a full refresh of WSR block data to happen.
+value.WSR_REBUILD_PERCENT.5.0=5% (20 frames)
+value.WSR_REBUILD_PERCENT.10.0=10% (10 frames)
+value.WSR_REBUILD_PERCENT.12.5=12.5% (8 frames)
+value.WSR_REBUILD_PERCENT.25.0=25% (4 frames)
+value.WSR_REBUILD_PERCENT.50.0=50% (2 frames)
+value.WSR_REBUILD_PERCENT.100.0=100% (every frame)
+
+option.WORLD_SPACE_LIGHTING_ATLAS=WSR Lighting Atlas
+option.WORLD_SPACE_LIGHTING_ATLAS.comment=Reuses diffuse lighting between WSR rebuilds on native block faces.
+value.WORLD_SPACE_LIGHTING_ATLAS.-1=OFF
+value.WORLD_SPACE_LIGHTING_ATLAS.1=ON
+option.WSR_LIGHTING_RES=WSR Lighting Tile Resolution
+option.WSR_LIGHTING_RES.comment=Lighting samples per block face.
+value.WSR_LIGHTING_RES.8=8x8
+value.WSR_LIGHTING_RES.16=16x16
+
+option.WORLD_SPACE_SMOOTH_LIGHTING=WSR Smooth Lighting
+option.WORLD_SPACE_SMOOTH_LIGHTING.comment=Smooths lighting and ambient occlusion in WSR block faces.
+value.WORLD_SPACE_SMOOTH_LIGHTING.-1=OFF
+value.WORLD_SPACE_SMOOTH_LIGHTING.1=ON

@@ -26,10 +26,13 @@ import java.util.zip.ZipInputStream;
  * Same workflow as the GFME patch tool: the jar is placed next to the pack, it locates
  * itself, verifies the inputs, and produces a patched copy. The jar carries only the
  * injected code and documentation - never the shader pack itself.
+ *
+ * Preview build: applies to the merged WSR dev4 experimental base rather than the
+ * official pack used by the stable 1.3.x line.
  */
 public final class Patcher {
 
-    private static final String VERSION = "1.3.1";
+    private static final String VERSION = "1.3.99";
     private static final String PACK_NAME = "ComplementaryReimagined_r5.10.1 + EuphoriaPatches_1.11.7";
     private static final String OUT_NAME = "CR_r5.10.1+EP_1.11.7_Spatch";
     private static final String VERSIONED_OUT_NAME = OUT_NAME + "_v" + VERSION;
@@ -44,15 +47,71 @@ public final class Patcher {
     private static final Map<String, String> FINGERPRINT = new LinkedHashMap<String, String>();
 
     static {
-        FINGERPRINT.put("shaders/program/composite3.glsl", "f26d998911eb2e16980711abc677c6cb449522a2");
-        FINGERPRINT.put("shaders/lib/shaderSettings/composite3.glsl", "644da2a1b89b48bb623175242d91c30aa2b3c5aa");
-        FINGERPRINT.put("shaders/program/deferred1.glsl", "47c683da02418acccccd54e92d83eef04c2df754");
-        FINGERPRINT.put("shaders/lib/shaderSettings/deferred1.glsl", "d61c0c6f4b7ad7cd7924fcb42181c3eeb2412a9c");
-        FINGERPRINT.put("shaders/lib/pipelineSettings.glsl", "f1a0536894aa40589391144e9d9943a7910af11a");
-        FINGERPRINT.put("shaders/lib/common.glsl", "1ec8f491c34d55e6749bec66e1530828c0322901");
-        FINGERPRINT.put("shaders/shaders.properties", "cf35e7e8b3f31e0b6610e916e67cd4d27f5b9017");
+        FINGERPRINT.put("shaders/block.properties", "96e2777609f44cf8d685989d80cf8f030aab728a");
         FINGERPRINT.put("shaders/lang/en_US.lang", "a1520ace914ac2e5b720f963c5cb29eb2def0657");
+        FINGERPRINT.put("shaders/lang/ja_JP.lang", "f500c36a6a7ec234732bb7dfa3459f9c0a9e3131");
+        FINGERPRINT.put("shaders/lang/ru_RU.lang", "dd5b1996748f05121a88ff3316ec5a8c020f1b33");
+        FINGERPRINT.put("shaders/lang/uk_UA.lang", "b3013f110a7d1967204686d3dd4c5582aa70b610");
         FINGERPRINT.put("shaders/lang/zh_CN.lang", "fb8d8f3e8670bf3c19651e0661c80f01c72635bb");
+        FINGERPRINT.put("shaders/lang/zh_HK.lang", "197de341b1b5d69253c2c0475d362359d0988564");
+        FINGERPRINT.put("shaders/lib/antialiasing/jitter.glsl", "ee5f534bb32dd0f1ec693f7700d73079360af79a");
+        FINGERPRINT.put("shaders/lib/antialiasing/taa.glsl", "1ab95d414588a99b683adf2a537b9fecd2358f91");
+        FINGERPRINT.put("shaders/lib/atmospherics/rainbow.glsl", "1b2f7269f687270c685fd446975794fca9fd154a");
+        FINGERPRINT.put("shaders/lib/common.glsl", "1ec8f491c34d55e6749bec66e1530828c0322901");
+        FINGERPRINT.put("shaders/lib/lighting/ggx.glsl", "bd869908d5cb643572722999d9cb7960c2546d8c");
+        FINGERPRINT.put("shaders/lib/lighting/heldLighting.glsl", "ee3aa27b76b427f106c2feda58078f3220872ab3");
+        FINGERPRINT.put("shaders/lib/lighting/mainLighting.glsl", "31ff99e4ee65d86b38e5fc660d855fc1bcef0b25");
+        FINGERPRINT.put("shaders/lib/lighting/shadowSampling.glsl", "fd94b8297f1ba07806dcf6c5142c5f08d194c083");
+        FINGERPRINT.put("shaders/lib/materials/materialHandling/blockEntityIPBR.glsl", "8b136d5e555abf39ec00871b0779be9b7e989381");
+        FINGERPRINT.put("shaders/lib/materials/materialHandling/customMaterials.glsl", "a69531a9be8de579aeab3e818f854f2263026a3b");
+        FINGERPRINT.put("shaders/lib/materials/materialHandling/irisIPBR.glsl", "7f2f921865caee2b4915b2dbcd0fda6419e751ad");
+        FINGERPRINT.put("shaders/lib/materials/materialHandling/terrainIPBR.glsl", "1d75887f90f174a5712943150718f5d90802c312");
+        FINGERPRINT.put("shaders/lib/materials/materialHandling/translucentIPBR.glsl", "efa5d5963b476fc585a2229573215d73815cdf93");
+        FINGERPRINT.put("shaders/lib/materials/materialMethods/playerRayTracer.glsl", "898ea7b0a10a6747fd083a1e1d3d826a76221b63");
+        FINGERPRINT.put("shaders/lib/materials/materialMethods/reflectionBackground.glsl", "69edf0306a519f230aac1106bb8588c4be82dea2");
+        FINGERPRINT.put("shaders/lib/materials/materialMethods/reflectionBlurFilter.glsl", "0f85e473eac2519b6e8817e4940a098bcf26363c");
+        FINGERPRINT.put("shaders/lib/materials/materialMethods/reflections.glsl", "551a0302e35b6f9c46807fd26a72ee3c840c3f49");
+        FINGERPRINT.put("shaders/lib/materials/materialMethods/wavingBlocks.glsl", "515c5fc01589e86516239ceff05b028779bf1651");
+        FINGERPRINT.put("shaders/lib/materials/materialMethods/worldSpaceRef.glsl", "73c14bd50a11335ba0885d15d57099a827459f4e");
+        FINGERPRINT.put("shaders/lib/materials/specificMaterials/terrain/froglights.glsl", "a9e85f246bc24c74cffe26b3a77ac226366abec1");
+        FINGERPRINT.put("shaders/lib/misc/lensFlare.glsl", "a6b6c34921ee943b513327c6ab55737c083aec2c");
+        FINGERPRINT.put("shaders/lib/misc/pixelation.glsl", "f5cdcedc461716060d2f6d7c81f78ce7fe9919ff");
+        FINGERPRINT.put("shaders/lib/pipelineSettings.glsl", "f1a0536894aa40589391144e9d9943a7910af11a");
+        FINGERPRINT.put("shaders/lib/shaderSettings/composite3.glsl", "644da2a1b89b48bb623175242d91c30aa2b3c5aa");
+        FINGERPRINT.put("shaders/lib/shaderSettings/deferred1.glsl", "d61c0c6f4b7ad7cd7924fcb42181c3eeb2412a9c");
+        FINGERPRINT.put("shaders/lib/uniforms.glsl", "0923e8edba9f171affa8fa8ed97f48e3221a9ed4");
+        FINGERPRINT.put("shaders/lib/voxelization/SSBOs/blockDataBuffer.glsl", "4a3209108385791ef24fe82c3257618c69f30f79");
+        FINGERPRINT.put("shaders/lib/voxelization/SSBOs/clearSSBOs.glsl", "9b58189046039440073f831404728348876641e8");
+        FINGERPRINT.put("shaders/lib/voxelization/SSBOs/playerVerticesBuffer.glsl", "cc56217b976af812d470d303bdf14d57de625419");
+        FINGERPRINT.put("shaders/lib/voxelization/lightVoxelization.glsl", "a0656f3693ecccaecac389bc86f7741c0a7f4ba3");
+        FINGERPRINT.put("shaders/lib/voxelization/reflectionVoxelData.glsl", "5be10700880cc5817dd9f3fa2688a76128de739e");
+        FINGERPRINT.put("shaders/lib/voxelization/reflectionVoxelization.glsl", "34c29dda2d21d70d42bc8d22a25b1370ddb69d65");
+        FINGERPRINT.put("shaders/lib/voxelization/skyHeightVoxelization.glsl", "aed392b2c9389c849316dc0ed7a4824d17eb30a9");
+        FINGERPRINT.put("shaders/lib/voxelization/voxelHandling.glsl", "c33552dbbf732ced166d39c82b691af03d3f02fa");
+        FINGERPRINT.put("shaders/program/composite.glsl", "669925d15b2281100f324c0bbe8737e2d5546bba");
+        FINGERPRINT.put("shaders/program/composite1.glsl", "f6036ef7389c93ace5ed84bef4498dd1b8f7fda6");
+        FINGERPRINT.put("shaders/program/composite3.glsl", "f26d998911eb2e16980711abc677c6cb449522a2");
+        FINGERPRINT.put("shaders/program/deferred1.glsl", "47c683da02418acccccd54e92d83eef04c2df754");
+        FINGERPRINT.put("shaders/program/dh_terrain.glsl", "41b9942727c7f437feaac6b3549088d23ae4793a");
+        FINGERPRINT.put("shaders/program/dh_water.glsl", "30cafd14abf84699daf6e6faa8cf96656f33d23d");
+        FINGERPRINT.put("shaders/program/final.glsl", "d6f24e881c7a3ee69e9955d47427d1cb92fb728b");
+        FINGERPRINT.put("shaders/program/gbuffers_block.glsl", "f627da550d3d519c8eba134ac8f980b87abb0a8e");
+        FINGERPRINT.put("shaders/program/gbuffers_entities.glsl", "8eb761fbd71a348a6c5da6b43f4f00817d6ba908");
+        FINGERPRINT.put("shaders/program/gbuffers_hand.glsl", "258616411b3083dccc84f5b8095cba8f27c5353c");
+        FINGERPRINT.put("shaders/program/gbuffers_skytextured.glsl", "88ec9a0780e01c22bab07e7b2b38d1d62bc09dda");
+        FINGERPRINT.put("shaders/program/gbuffers_terrain.glsl", "65f992d2062eb5affbcdcc2922f42e115c3230ca");
+        FINGERPRINT.put("shaders/program/gbuffers_textured.glsl", "3afb2ee5d89bc4e3e27ab35fdd1090763b847315");
+        FINGERPRINT.put("shaders/program/gbuffers_water.glsl", "d53b9ec79322b0df604baae7ed42aa620e74fffd");
+        FINGERPRINT.put("shaders/program/shadow.glsl", "b94c2df32e2c3719f2ca6910472f2d9bc23a0f74");
+        FINGERPRINT.put("shaders/program/shadowcomp.glsl", "02088f9f01e8b139ce61a7066d7d512f3674c3c9");
+        FINGERPRINT.put("shaders/program/voxy.json", "ffdb06ab825ae69dbc480c3b12fac41b129a7f2e");
+        FINGERPRINT.put("shaders/program/voxy_opaque.glsl", "4b289753e0fa166cc7746b3b2e0f22482d49d8eb");
+        FINGERPRINT.put("shaders/program/voxy_translucent.glsl", "87cbd04fe792d678788dc1d45f44b8eb0fb1e72b");
+        FINGERPRINT.put("shaders/realtime.properties", "3fb323d2b931b462e6db4001ae1d224ef9897301");
+        FINGERPRINT.put("shaders/shaders.properties", "cf35e7e8b3f31e0b6610e916e67cd4d27f5b9017");
+        FINGERPRINT.put("shaders/world-1/shadowcomp.csh", "16557b29daf004f1e3310982c24733c5b3b1ab95");
+        FINGERPRINT.put("shaders/world0/shadowcomp.csh", "221dc9cae7bddb32f3509dd343c92a80f7908af9");
+        FINGERPRINT.put("shaders/world1/shadowcomp.csh", "d2dee95b35372ec9fa257b1ec63064e83d33b6ad");
     }
 
     private static File selfDir;
@@ -450,19 +509,26 @@ public final class Patcher {
         }
 
         applySpecs(pack);
+        normalizeLineEndings(pack);
         copyNewFiles(pack);
 
         require(composite3, "DoWorldBlurSundial");
         require(composite3, "motionVectors.glsl");
         require(composite3, "srMotionVector");
         require(composite3, "sundialDof.glsl");
-        require(new File(pack, "shaders/lib/shaderSettings/composite3.glsl"), "DOF_TECHNIQUE 1");
+        require(new File(pack, "shaders/lib/shaderSettings/composite3.glsl"), "DOF_TECHNIQUE 0");
         require(new File(pack, "shaders/lib/shaderSettings/deferred1.glsl"), "XEGTAO_DEBUG 0");
         require(new File(pack, "shaders/program/deferred1.glsl"), "HQ_AO_SLOT");
         require(new File(pack, "shaders/program/deferred1.glsl"), "hqAo.glsl");
         require(new File(pack, "shaders/program/deferred1.glsl"), "xegtao.glsl");
         require(new File(pack, "shaders/lib/pipelineSettings.glsl"), "colortex16Format");
         require(new File(pack, "shaders/lib/common.glsl"), "superResolution.glsl");
+        require(new File(pack, "shaders/lib/common.glsl"), "WORLD_SPACE_REFLECTIONS");
+        require(new File(pack, "shaders/block.properties"), "WSR captured surfaces");
+        require(new File(pack, "shaders/lib/voxelization/reflectionShapeDefinitions.glsl"), "GetReflectionMaterial");
+        require(new File(pack, "shaders/lib/materials/materialMethods/worldSpaceRef.glsl"), "GetShadedReflection");
+        require(new File(pack, "shaders/lib/materials/materialMethods/reflectionBackground.glsl"),
+                "reflectionBackgroundContribution");
         require(new File(pack, "shaders/shaders.properties"), "screen.DOF_SUNDIAL_SETTINGS");
         require(new File(pack, "shaders/shaders.properties"), "screen.XEGTAO_SETTINGS");
         require(new File(pack, "shaders/shaders.properties"), "DOF_TECHNIQUE");
@@ -600,6 +666,39 @@ public final class Patcher {
             }
             Files.write(target.toPath(), resourceBytes("files/" + parts[1]));
             System.out.println("      added   " + parts[0]);
+        }
+    }
+
+    /** Restores LF/CRLF overrides for files whose line endings differ in the target build. */
+    private static void normalizeLineEndings(File pack) throws IOException {
+        InputStream in = Patcher.class.getResourceAsStream("/patch/eol.txt");
+        if (in == null) {
+            return;
+        }
+        ByteArrayOutputStream buf = new ByteArrayOutputStream();
+        try {
+            byte[] chunk = new byte[4096];
+            int n;
+            while ((n = in.read(chunk)) > 0) {
+                buf.write(chunk, 0, n);
+            }
+        } finally {
+            in.close();
+        }
+        String text = lf(new String(buf.toByteArray(), StandardCharsets.UTF_8));
+        for (String entry : splitLines(text)) {
+            String[] parts = entry.split("\t");
+            if (parts.length != 2 || !("lf".equals(parts[1]) || "crlf".equals(parts[1]))) {
+                fail("bad eol manifest line: " + entry);
+            }
+            File target = pack;
+            for (String seg : parts[0].split("/")) {
+                target = new File(target, seg);
+            }
+            if (!target.isFile()) {
+                fail("missing eol target file: " + parts[0]);
+            }
+            write(target, toSep(read(target), "lf".equals(parts[1]) ? "\n" : "\r\n"));
         }
     }
 
