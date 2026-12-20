@@ -4,7 +4,7 @@
 
 把 Sundial Lite 的物理景深，以及 SR 仅帧生成支持、GTAO 截图模式、XeGTAO
 真正注入 **Complementary Reimagined r5.10.1 + Euphoria Patches 1.11.7**，
-输出新光影包 `CR_r5.10.1+EP_1.11.7_Spatch`。
+输出新光影包 `CR_r5.10.1+EP_1.11.7_Spatch_v1.3.1`。
 
 ## 注入功能列表
 
@@ -29,6 +29,8 @@
 可选参数：`-s` 源包路径、`-o` 输出目录、`--sundial` 指定官方 zip、`--overwrite` 覆盖输出、`--force` 跳过源包校验。
 
 生成包内只包含原包文件与着色器改动/新增文件，不写入文档或许可；同名的 Iris 设置预设 `.txt` 从原包设置复制到 `shaderpacks/` 根目录（不进包内）。
+
+默认输出目录名带版本后缀（`CR_r5.10.1+EP_1.11.7_Spatch_v1.3.1/`），对应预设为 `CR_r5.10.1+EP_1.11.7_Spatch_v1.3.1.txt`。用 `-o` 自定义输出目录时，预设名跟随自定义目录名。
 
 ## 许可说明
 

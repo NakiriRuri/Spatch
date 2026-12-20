@@ -1,9 +1,9 @@
 # Changelog
 
-## v1.3.1 — 2026-12-14
+## v1.3.1 — 2026-12-14（2026-12-20 更新输出命名）
 
 相对 v1.3 的变更。产物 `CR_r5.10.1+EP_1.11.7_Spatch_v1.3.1.jar`（附件同时保留在 v1.3 Release 中），输出包
-`CR_r5.10.1+EP_1.11.7_Spatch`。
+`CR_r5.10.1+EP_1.11.7_Spatch_v1.3.1`。
 
 ### 注入调整
 
@@ -11,6 +11,7 @@
 - 注入范围：修改 10 个文件（含 `realtime.properties`）、新增 6 个文件（`hqAo.glsl`、`xegtao.glsl`、`motionVectors.glsl`、`sundialDof.glsl`、`superResolution.glsl`、`superresolution.v3.json`）。
 - 生成包不再写入任何文档（`PATCH_README.md`、设计文档）与 `LICENSES/`，只保留**原包文件 + 着色器改动/新增文件**；jar 也不再打包 docs。
 - 保留 Iris 设置预设拷贝：从原包设置复制 `<输出包名>.txt` 到 `shaderpacks/` 根目录（不进包内）。
+- 默认输出目录与同名预设改为带版本后缀（`_v<版本>`，由 `OUT_NAME + "_v" + VERSION` 生成）；`-o` 自定义输出名时预设跟随自定义名。
 
 ### 补丁机制
 
@@ -20,7 +21,7 @@
 ## v1.3 — 2026-12-13
 
 相对 v1.0 的变更。产物 `CR_r5.10.1+EP_1.11.7_Spatch_v1.3.jar`，输出包
-`CR_r5.10.1+EP_1.11.7_Spatch`。
+`CR_r5.10.1+EP_1.11.7_Spatch`（当时无版本后缀）。
 
 ### 支持版本
 

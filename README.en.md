@@ -5,7 +5,7 @@
 Injects the Sundial Lite physical depth of field — plus SR frame-generation-only
 support, the GTAO screenshot mode and XeGTAO — into
 **Complementary Reimagined r5.10.1 + Euphoria Patches 1.11.7**, producing the pack
-`CR_r5.10.1+EP_1.11.7_Spatch`.
+`CR_r5.10.1+EP_1.11.7_Spatch_v1.3.1`.
 
 ## Injected features
 
@@ -33,6 +33,8 @@ Optional arguments: `-s` source pack, `-o` output folder, `--sundial` explicit o
 `--overwrite` replace output, `--force` skip the source check.
 
 The generated pack contains only original pack files plus patched/added shader files — no docs or licenses are written into it. The same-named Iris settings preset `.txt` is copied from the source pack to the `shaderpacks/` root (outside the pack).
+
+The default output folder carries a version suffix (`CR_r5.10.1+EP_1.11.7_Spatch_v1.3.1/`), and its Iris preset is copied as `CR_r5.10.1+EP_1.11.7_Spatch_v1.3.1.txt`. With `-o <output folder>`, the preset name follows the custom output folder name.
 
 ## License
 

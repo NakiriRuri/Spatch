@@ -32,6 +32,7 @@ public final class Patcher {
     private static final String VERSION = "1.3.1";
     private static final String PACK_NAME = "ComplementaryReimagined_r5.10.1 + EuphoriaPatches_1.11.7";
     private static final String OUT_NAME = "CR_r5.10.1+EP_1.11.7_Spatch";
+    private static final String VERSIONED_OUT_NAME = OUT_NAME + "_v" + VERSION;
     private static final String SUNDIAL_NAME = "Sundial_Lite_v1.2.0.zip";
     private static final String SUNDIAL_SHA1 = "8b079dde0a481b554861131e26407da89a2250c6";
     private static final String SUNDIAL_SHA512 =
@@ -92,7 +93,7 @@ public final class Patcher {
                 source = folder.exists() || !zip.exists() ? folder : zip;
             }
             if (output == null) {
-                output = new File(selfDir, OUT_NAME);
+                output = new File(selfDir, VERSIONED_OUT_NAME);
             }
 
             System.out.println("Sundial Physical DoF patcher " + VERSION);
@@ -173,7 +174,7 @@ public final class Patcher {
         System.out.println("                             [--sundial <zip>] [--overwrite] [--force]");
         System.out.println();
         System.out.println("  -s, --source   pack to patch (default: \"" + PACK_NAME + "\" next to the jar)");
-        System.out.println("  -o, --output   output folder (default: \"" + OUT_NAME + "\" next to the jar)");
+        System.out.println("  -o, --output   output folder (default: \"" + VERSIONED_OUT_NAME + "\" next to the jar)");
         System.out.println("  --sundial      official Sundial Lite 1.2.0 zip (default: searched next to the jar)");
         System.out.println("  --overwrite    replace an existing output folder");
         System.out.println("  --force        skip the source pack fingerprint check");
