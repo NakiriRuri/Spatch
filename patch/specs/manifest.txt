@@ -5,6 +5,7 @@ shaders/lib/antialiasing/jitter.glsl	shaders__lib__antialiasing__jitter.glsl.spe
 shaders/lib/antialiasing/taa.glsl	shaders__lib__antialiasing__taa.glsl.spec
 shaders/lib/atmospherics/rainbow.glsl	shaders__lib__atmospherics__rainbow.glsl.spec
 shaders/lib/common.glsl	shaders__lib__common.glsl.spec
+shaders/lib/lighting/blocklightSSS.glsl	shaders__lib__lighting__blocklightSSS.glsl.spec
 shaders/lib/lighting/ggx.glsl	shaders__lib__lighting__ggx.glsl.spec
 shaders/lib/lighting/heldLighting.glsl	shaders__lib__lighting__heldLighting.glsl.spec
 shaders/lib/lighting/mainLighting.glsl	shaders__lib__lighting__mainLighting.glsl.spec

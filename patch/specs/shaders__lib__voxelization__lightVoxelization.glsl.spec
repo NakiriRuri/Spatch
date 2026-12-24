@@ -50,7 +50,7 @@
         return uint(pos.x & 1) << 4u;
 @ 1681 1733 1
         return (texelFetch(voxel_sampler, GetVoxelMapTexel(pos), 0).x >> GetVoxelMapShift(pos)) & voxelMapLaneMask;
-@ 1740 1805 64
+@ 1740 1805 85
     uint GetVoxelVolume(ivec3 pos) {
         return GetVoxelVolumeRaw(pos) & 32767u;
     }
@@ -112,6 +112,27 @@
     ivec3 LightStorageToVoxel(ivec3 storagePos, ivec3 storageOffset) {
         ivec3 voxelPos = storagePos - storageOffset;
         return voxelPos + voxelVolumeSize * ivec3(lessThan(voxelPos, ivec3(0)));
+    }
+
+    vec4 GetFilteredLightVolume(vec3 pos, sampler3D ff_sampler, ivec3 storageOffset) {
+        vec4 lightVolume = vec4(0.0);
+        const vec3 halfTexel = 0.5 / vec3(voxelVolumeSize);
+        vec3 uvw = fract(clamp(pos, halfTexel, 1.0 - halfTexel) + vec3(storageOffset) / vec3(voxelVolumeSize));
+        if (all(lessThanEqual(abs(uvw - 0.5), 0.5 - halfTexel))) {
+            lightVolume = texture(ff_sampler, uvw);
+        } else {
+            vec3 seam = vec3(greaterThan(abs(uvw - 0.5), 0.5 - halfTexel));
+            vec3 frac = fract(uvw * vec3(voxelVolumeSize) - 0.5);
+            vec3 lastTexel = mix(uvw, 1.0 - halfTexel, seam);
+            vec3 firstTexel = mix(uvw, halfTexel, seam);
+            for (int i = 0; i < 8; i++) {
+                vec3 side = vec3(i & 1, (i >> 1) & 1, (i >> 2) & 1);
+                if (any(greaterThan(side, seam))) continue;
+                vec3 w = mix(vec3(1.0), mix(1.0 - frac, frac, side), seam);
+                lightVolume += w.x * w.y * w.z * textureLod(ff_sampler, mix(lastTexel, firstTexel, side), 0.0);
+            }
+        }
+        return lightVolume;
     }
 
     vec4 GetComplexLightVolume(vec3 pos, sampler3D ff_sampler, int flagLayer) {
@@ -185,10 +206,18 @@
             MarkConflictingBrick(storagePos);
         }
     #endif
-@ 27111 27111 4
+@ 27111 27111 12
                 #ifdef ACT_BRICK_SKIP
                     ivec3 storagePos = VoxelToLightStorage(ivec3(voxelPos), GetCurrentLightStorageOffset());
                     if (uint(voxelData - 2) < 198u) MarkLightSourceBrick(storagePos);
+
+                    // ACT stops recomputing settled bricks, which would freeze animated light colors
+                    #if END_ROD_COLOR_PROFILE == 2 || (END_ROD_COLOR_PROFILE == 3 && defined OVERWORLD)
+                        if (voxelData == 3) MarkConflictingBrick(storagePos); // End Rod
+                    #endif
+                    #ifdef PURPLE_END_FIRE_INTERNAL
+                        if (voxelData == 5 || voxelData == 15) MarkConflictingBrick(storagePos); // Fire, Campfire
+                    #endif
                 #endif
 @ 27328 27414 7
                 #ifdef ACT_BRICK_SKIP

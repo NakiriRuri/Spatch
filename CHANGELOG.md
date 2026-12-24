@@ -1,5 +1,36 @@
 # Changelog
 
+## v1.3.99.f1 预览修复版 — 2026-12-24（仅体验）
+
+**仅作体验的预览版。** 在 v1.3.99 基础上修复 ACT 植被被局部点亮的问题；**1.3.99 系列相对 v1.3.1 多出的功能不会继续随 Spatch 主线更新**（5.11 内测版本开始，官方会逐步合并更好的WSR修复和改进），日常使用请以主线版本为准。
+
+保留 v1.3.1 的四项功能：**Sundial 物理景深**、**SR 仅帧生成模式支持**、**GTAO 截图模式**、**XeGTAO**。
+
+### 相对 v1.3.1
+
+- 合并 WSR 世界空间反射改进：形状/捕获表面反射、WSR 反射光照（含 lighting atlas）、半分辨率反射历史、反射日月、Voxy/DH 与 TAA/ACT 相关适配。
+- 修复开启 ACT 时，夜晚从一定高度俯视，树叶、花朵、草等植被可能被一小块区域点亮的问题。
+
+### 代码来源
+
+- 上游 WSR 改进：[Eclipse-Sol/ComplementaryReimagined](https://github.com/Eclipse-Sol/ComplementaryReimagined) 的 `wsr-fixes` 分支（合并基点 `62f9540`）
+
+### 存在的问题
+
+- 完全镜面的方块上 WSR 与 SSR 衔接处可能仍有大量黑块；
+- Photonics的兼容失效；缓冲区冲突，不修复
+- DH/Voxy 仅在独立 Vibris 测试实例验证，与官方，Voxy 下热切光影/改变特定选项值会触发游戏崩溃
+
+### 使用
+
+1. 需要 Java 8+，在同目录放入 `ComplementaryReimagined_r5.10.1 + EuphoriaPatches_1.11.7`、`Sundial_Lite_v1.2.0.zip` 与 `CR_r5.10.1+EP_1.11.7_Spatch_v1.3.99.f1.jar`
+2. 双击 jar 或命令行运行 `java -jar "CR_r5.10.1+EP_1.11.7_Spatch_v1.3.99.f1.jar"`
+
+默认输出目录 `CR_r5.10.1+EP_1.11.7_Spatch_v1.3.99.f1`，同名预设 `.txt` 带版本后缀并复制到 `shaderpacks/` 根目录。
+
+### 附件
+`CR_r5.10.1+EP_1.11.7_Spatch_v1.3.99.f1.jar`（400,445 字节，SHA-1 `f8497e7178e50352ea891c49da6dfe20be38235d`）
+
 ## v1.3.99 预览版 — 2026-12-20（仅体验）
 
 **仅作体验的预览版。** 把 WSR（World-Space Reflections）改进并入 v1.3.1 版本；**1.3.99 相对 1.3.1 多出的功能不会继续随 Spatch 主线更新**（5.11 内测版本开始，官方会逐步合并更好的WSR修复和改进），日常使用请以主线版本为准。
