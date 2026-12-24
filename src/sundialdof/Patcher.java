@@ -21,7 +21,7 @@ import java.util.zip.ZipInputStream;
 
 /**
  * Sundial Physical DoF patcher for
- * "Complementary Reimagined r5.10.1 + Euphoria Patches 1.11.7".
+ * "Complementary Reimagined r5.10.1 + Euphoria Patches 1.11.8".
  *
  * Same workflow as the GFME patch tool: the jar is placed next to the pack, it locates
  * itself, verifies the inputs, and produces a patched copy. The jar carries only the
@@ -29,9 +29,9 @@ import java.util.zip.ZipInputStream;
  */
 public final class Patcher {
 
-    private static final String VERSION = "1.3.1";
-    private static final String PACK_NAME = "ComplementaryReimagined_r5.10.1 + EuphoriaPatches_1.11.7";
-    private static final String OUT_NAME = "CR_r5.10.1+EP_1.11.7_Spatch";
+    private static final String VERSION = "1.3.2";
+    private static final String PACK_NAME = "ComplementaryReimagined_r5.10.1 + EuphoriaPatches_1.11.8";
+    private static final String OUT_NAME = "CR_r5.10.1+EP_1.11.8_Spatch";
     private static final String VERSIONED_OUT_NAME = OUT_NAME + "_v" + VERSION;
     private static final String SUNDIAL_NAME = "Sundial_Lite_v1.2.0.zip";
     private static final String SUNDIAL_SHA1 = "8b079dde0a481b554861131e26407da89a2250c6";
@@ -51,8 +51,8 @@ public final class Patcher {
         FINGERPRINT.put("shaders/lib/pipelineSettings.glsl", "f1a0536894aa40589391144e9d9943a7910af11a");
         FINGERPRINT.put("shaders/lib/common.glsl", "1ec8f491c34d55e6749bec66e1530828c0322901");
         FINGERPRINT.put("shaders/shaders.properties", "cf35e7e8b3f31e0b6610e916e67cd4d27f5b9017");
-        FINGERPRINT.put("shaders/lang/en_US.lang", "a1520ace914ac2e5b720f963c5cb29eb2def0657");
-        FINGERPRINT.put("shaders/lang/zh_CN.lang", "fb8d8f3e8670bf3c19651e0661c80f01c72635bb");
+        FINGERPRINT.put("shaders/lang/en_US.lang", "f6b6f96060b8d88392cf97ea241b93c2711b5557");
+        FINGERPRINT.put("shaders/lang/zh_CN.lang", "9277e23f8904dca70ee616921e15de0706f2c05e");
     }
 
     private static File selfDir;
@@ -271,7 +271,7 @@ public final class Patcher {
         if (!force) {
             fail("Source pack fingerprint mismatch.\n"
                     + "      This patcher only supports the untouched\n"
-                    + "      \"Complementary Reimagined r5.10.1 + Euphoria Patches 1.11.7\" build.\n"
+                    + "      \"Complementary Reimagined r5.10.1 + Euphoria Patches 1.11.8\" build.\n"
                     + "      Re-run with --force only if you know what you are doing.");
         }
         System.out.println("      --force: continuing anyway");

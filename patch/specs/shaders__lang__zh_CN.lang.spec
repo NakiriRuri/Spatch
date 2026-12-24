@@ -1,6 +1,6 @@
 # shaders/lang/zh_CN.lang
 @ 55125 55125 1
-screen.EP_VERSION=Euphoria Patches §d1.11.7
+screen.EP_VERSION=Euphoria Patches §d1.11.8
 @ 118423 118423 39
 option.DOF_TECHNIQUE=§e景深算法§r
 option.DOF_TECHNIQUE.comment=选择景深所使用的算法。原版: Complementary/Euphoria Patches 原本的模糊。Sundial 物理: 基于物理薄透镜的弥散圆, 附带弥散圆扩散与散射式聚集采样（移植自 Sundial Lite 1.2.0, GPL-3.0）。§c[-]§r 仅影响“视界模糊”中的“景深”。

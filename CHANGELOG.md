@@ -1,5 +1,16 @@
 # Changelog
 
+## v1.3.2 — 2026-12-24
+
+相对 v1.3.1 的变更。产物 `CR_r5.10.1+EP_1.11.8_Spatch_v1.3.2.jar`，输出包
+`CR_r5.10.1+EP_1.11.8_Spatch_v1.3.2`。
+
+### 支持版本
+
+- 源包升级为 **Complementary Reimagined r5.10.1 + Euphoria Patches 1.11.8**；Sundial Lite 仍要求官方 1.2.0。
+- 补丁基于合并 EP 1.11.8 上游更新后的 dev3 参考包重新生成；注入范围仍为修改 10 个文件、新增 6 个文件（`hqAo.glsl`、`xegtao.glsl`、`motionVectors.glsl`、`sundialDof.glsl`、`superResolution.glsl`、`superresolution.v3.json`）。
+- 7 个非语言目标文件指纹沿用 v1.3.1；`shaders/lang/en_US.lang`、`shaders/lang/zh_CN.lang` 指纹更新为官方 1.11.8 原包的值，注入片段按新参考包重新生成（景深默认开启与输出/预设版本后缀行为不变）。
+
 ## v1.3.1 — 2026-12-14（2026-12-20 更新输出命名）
 
 相对 v1.3 的变更。产物 `CR_r5.10.1+EP_1.11.7_Spatch_v1.3.1.jar`（附件同时保留在 v1.3 Release 中），输出包
